@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshBite - Checkout</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #ff6b35;
+            --orange-dark: #e85b28;
+            --cream: #fff8f0;
+            --cream2: #fff1e8;
+            --brown: #2d1b12;
+            --text: #49372f;
+            --muted: #806e64;
+            --border: #ead8cc;
+            --white: #ffffff;
+            --green: #4e8b57;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 65px;
+            background: rgb(39, 13, 13);
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 40px;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        .logo-text {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav-links a.active {
+            color: var(--orange);
+        }
+
+        .cart-link {
+            position: relative;
+        }
+
+        .cart-count {
+            background: var(--orange);
+            color: white;
+
+            min-width: 18px;
+            height: 18px;
+
+            border-radius: 50%;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 11px;
+            font-weight: bold;
+
+            position: absolute;
+            top: -10px;
+            right: -12px;
+        }
+
+        /* ================= PAGE ================= */
+
+        .page {
+            max-width: 1400px;
+            margin: auto;
+            padding: 35px 40px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .heading-left {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .heading-icon {
+            width: 60px;
+            height: 60px;
+
+            background: var(--cream2);
+            color: var(--orange);
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+        }
+
+        .page-heading h1 {
+            color: var(--brown);
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .heading-design {
+            color: var(--brown);
+            font-size: 22px;
+            font-weight: bold;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .heading-design span {
+            color: var(--orange);
+        }
+
+        /* ================= LAYOUT ================= */
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 0.9fr;
+            gap: 22px;
+        }
+
+        /* ================= CARD ================= */
+
+        .card {
+            background: white;
+
+            border: 1px solid #f0dfd5;
+            border-radius: 12px;
+
+            padding: 18px;
+            margin-bottom: 18px;
+
+            box-shadow: 0 4px 14px rgba(45, 27, 18, 0.05);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title-icon {
+            width: 38px;
+            height: 38px;
+
+            background: var(--orange);
+            color: white;
+
+            border-radius: 8px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 20px;
+        }
+
+        .card h2 {
+            color: var(--brown);
+            font-size: 21px;
+        }
+
+        /* ================= ADDRESS ================= */
+
+        .address-option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            padding: 12px;
+
+            border: 1px solid #f0e0d7;
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+
+            cursor: pointer;
+        }
+
+        .address-option.selected {
+            border: 1.5px solid var(--orange);
+            background: #fffaf6;
+        }
+
+        .radio {
+            width: 22px;
+            height: 22px;
+
+            border: 2px solid #999;
+            border-radius: 50%;
+
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .address-option.selected .radio {
+            border-color: var(--orange);
+        }
+
+        .address-option.selected .radio::after {
+            content: "";
+
+            width: 10px;
+            height: 10px;
+
+            background: var(--orange);
+
+            border-radius: 50%;
+
+            position: absolute;
+            top: 4px;
+            left: 4px;
+        }
+
+        .address-icon {
+            width: 70px;
+            height: 55px;
+
+            background: var(--cream2);
+
+            border-radius: 8px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 28px;
+        }
+
+        .address-info {
+            flex: 1;
+        }
+
+        .address-info h3 {
+            color: var(--brown);
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .default-badge {
+            background: var(--orange);
+            color: white;
+
+            border-radius: 12px;
+
+            padding: 4px 8px;
+
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        .address-info p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .address-edit {
+            color: var(--orange);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-address {
+            border: none;
+            background: none;
+
+            color: var(--orange);
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        /* ================= TIME ================= */
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        .time-option {
+            min-height: 90px;
+
+            border: 1px solid #eaded8;
+            border-radius: 9px;
+
+            padding: 10px;
+
+            text-align: center;
+
+            cursor: pointer;
+            position: relative;
+        }
+
+        .time-option.selected {
+            border: 1.5px solid var(--orange);
+            background: #fffaf6;
+        }
+
+        .time-radio {
+            position: absolute;
+
+            left: 10px;
+            top: 10px;
+
+            width: 18px;
+            height: 18px;
+
+            border: 2px solid #c9c2bd;
+            border-radius: 50%;
+        }
+
+        .time-option.selected .time-radio {
+            border-color: var(--orange);
+        }
+
+        .time-option.selected .time-radio::after {
+            content: "";
+
+            width: 8px;
+            height: 8px;
+
+            background: var(--orange);
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            left: 3px;
+            top: 3px;
+        }
+
+        .time-icon {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .time-option strong {
+            display: block;
+            color: var(--brown);
+            font-size: 14px;
+        }
+
+        .time-option small {
+            color: #9a8c85;
+            font-size: 11px;
+        }
+
+        /* ================= PAYMENT ================= */
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+
+            margin-top: 15px;
+        }
+
+        .payment-option {
+            border: 1px solid #eaded8;
+
+            border-radius: 9px;
+
+            min-height: 82px;
+
+            padding: 10px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            cursor: pointer;
+        }
+
+        .payment-option.selected {
+            border: 1.5px solid var(--orange);
+            background: #fffaf6;
+        }
+
+        .payment-radio {
+            width: 18px;
+            height: 18px;
+
+            border: 2px solid #c9c2bd;
+            border-radius: 50%;
+
+            flex-shrink: 0;
+        }
+
+        .payment-option.selected .payment-radio {
+            border-color: var(--orange);
+        }
+
+        .payment-option.selected .payment-radio::after {
+            content: "";
+
+            display: block;
+
+            width: 8px;
+            height: 8px;
+
+            background: var(--orange);
+
+            border-radius: 50%;
+
+            margin: 3px;
+        }
+
+        .payment-icon {
+            font-size: 22px;
+        }
+
+        .payment-option strong {
+            color: var(--brown);
+            font-size: 13px;
+        }
+
+        .payment-option small {
+            display: block;
+            color: #9a8c85;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+
+        /* ================= ORDER ITEMS ================= */
+
+        .order-item {
+            display: grid;
+
+            grid-template-columns: 80px 1fr auto auto;
+
+            gap: 12px;
+
+            align-items: center;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #eee3dc;
+        }
+
+        .food-image {
+            width: 80px;
+            height: 65px;
+
+            border-radius: 8px;
+
+            object-fit: cover;
+
+            background: var(--cream2);
+        }
+
+        .item-info h3 {
+            color: var(--brown);
+            font-size: 15px;
+
+            margin-bottom: 4px;
+        }
+
+        .item-info p {
+            color: #8c7e76;
+            font-size: 13px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+
+            border: 0;
+
+            background: var(--cream2);
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 16px;
+        }
+
+        .qty-btn.plus {
+            background: var(--orange);
+            color: white;
+        }
+
+        .qty-number {
+            min-width: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: var(--orange);
+            font-weight: bold;
+
+            min-width: 60px;
+
+            text-align: right;
+        }
+
+        /* ================= SUMMARY ================= */
+
+        .summary-lines {
+            padding-top: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+
+            margin: 10px 0;
+
+            font-size: 15px;
+        }
+
+        .coupon {
+            border: 1px dashed #e7bda7;
+
+            border-radius: 8px;
+
+            padding: 10px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin: 15px 0;
+        }
+
+        .apply {
+            border: none;
+            background: none;
+
+            color: var(--orange);
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .total-row {
+            border-top: 1px solid #eee0d7;
+
+            padding-top: 15px;
+
+            margin-top: 5px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-amount {
+            color: var(--orange);
+
+            font-size: 27px;
+
+            font-weight: bold;
+        }
+
+        .place-order {
+            width: 100%;
+
+            border: none;
+
+            background: var(--orange);
+
+            color: white;
+
+            border-radius: 8px;
+
+            padding: 14px;
+
+            margin-top: 15px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .place-order:hover {
+            background: var(--orange-dark);
+        }
+
+        .secure {
+            text-align: center;
+
+            color: #8a7b73;
+
+            font-size: 12px;
+
+            margin-top: 10px;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-checkout {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-checkout .empty-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .empty-checkout h2 {
+            color: var(--brown);
+            margin-bottom: 10px;
+        }
+
+        .empty-checkout p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .home-btn {
+            display: inline-block;
+
+            padding: 12px 25px;
+
+            background: var(--orange);
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features {
+            background: #fff0e3;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            padding: 20px 8%;
+
+            gap: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            color: var(--orange);
+            font-size: 27px;
+        }
+
+        .feature h3 {
+            color: var(--brown);
+            font-size: 15px;
+        }
+
+        .feature p {
+            color: #87766d;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            background: #28150d;
+            color: white;
+
+            padding: 25px 5%;
+        }
+
+        .footer-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding-bottom: 15px;
+
+            border-bottom: 1px solid rgba(255,255,255,.15);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-logo strong {
+            font-size: 27px;
+        }
+
+        .footer-logo span {
+            color: var(--orange);
+        }
+
+        .footer-logo small {
+            display: block;
+            font-size: 11px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            color: var(--orange);
+        }
+
+        .copyright {
+            text-align: center;
+
+            padding-top: 13px;
+
+            font-size: 12px;
+
+            color: #e4d8d2;
+        }
+
+        /* ================= MODAL ================= */
+
+        .modal-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(45,27,18,.55);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            z-index: 2000;
+        }
+
+        .modal {
+            width: min(450px, 90%);
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 25px;
+        }
+
+        .modal h2 {
+            color: var(--brown);
+            margin-bottom: 15px;
+        }
+
+        .modal input {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            margin-bottom: 12px;
+        }
+
+        .modal-buttons {
+            display: flex;
+
+            gap: 10px;
+
+            justify-content: flex-end;
+        }
+
+        .modal button {
+            border: none;
+
+            padding: 10px 17px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+        }
+
+        .cancel {
+            background: #eee5df;
+        }
+
+        .save {
+            background: var(--orange);
+            color: white;
+        }
+
+        /* ================= TOAST ================= */
+
+        .toast {
+            position: fixed;
+
+            bottom: 25px;
+            right: 25px;
+
+            background: rgb(39,13,13);
+
+            color: white;
+
+            padding: 13px 20px;
+
+            border-radius: 8px;
+
+            z-index: 3000;
+
+            font-size: 14px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,.25);
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:1100px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .payment-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .heading-design {
+                display: none;
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:650px) {
+
+            .navbar {
+                padding: 0 15px;
+            }
+
+            .logo-text {
+                font-size: 25px;
+            }
+
+            .page {
+                padding: 25px 15px;
+            }
+
+            .time-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media(max-width:500px) {
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+
+            .order-item {
+                grid-template-columns: 65px 1fr auto;
+            }
+
+            .food-image {
+                width: 65px;
+                height: 58px;
+            }
+
+            .qty-control {
+                grid-column: 2;
+            }
+
+            .item-price {
+                grid-column: 3;
+                grid-row: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">🍔</div>
+
+            <div class="logo-text">
+                Fresh<span>Bite</span>
+            </div>
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">⌂ Home</a>
+
+            <a href="restraunts.html">🍴 Restaurants</a>
+
+            <a href="menu.html">Menu</a>
+
+            <a href="aboutus.html">♙ About Us</a>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="shoppingcart.html" class="cart-link active">
+                🛒 Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="page">
+
+        <div class="page-heading">
+
+            <div class="heading-left">
+
+                <div class="heading-icon">
+                    🛍
+                </div>
+
+                <div>
+                    <h1>Checkout</h1>
+
+                    <p>
+                        Complete your order and enjoy your favorite food!
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="heading-design">
+                Good Food<br>
+                Makes Better Days!
+                <span>♡</span>
+            </div>
+
+        </div>
+
+
+        <div class="checkout-layout">
+
+
+            <!-- ================= LEFT ================= -->
+
+            <div class="left-column">
+
+
+                <!-- ADDRESS -->
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-title-icon">
+                                📍
+                            </div>
+
+                            <h2>
+                                Delivery Address
+                            </h2>
+
+                        </div>
+
+                        <button class="add-address"
+                                onclick="openAddressModal()">
+
+                            + Add New Address
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="address-option selected"
+                         onclick="selectAddress(this)">
+
+                        <div class="radio"></div>
+
+                        <div class="address-icon">
+                            🏠
+                        </div>
+
+                        <div class="address-info">
+
+                            <h3>
+                                Home
+
+                                <span class="default-badge">
+                                    Default
+                                </span>
+                            </h3>
+
+                            <p>
+                                123, Green Park, Near City Mall<br>
+                                Jaipur, Rajasthan – 302001
+                            </p>
+
+                        </div>
+
+                       <div class="address-edit" 
+                            onclick="event.stopPropagation();openAddressModal(this.parentElement)"> 
+                            ✎ Edit
+                         </div>
+
+                    </div>
+
+
+                    <div class="address-option"
+                         onclick="selectAddress(this)">
+
+                        <div class="radio"></div>
+
+                        <div class="address-icon">
+                            🏢
+                        </div>
+
+                        <div class="address-info">
+
+                            <h3>
+                                Office
+                            </h3>
+
+                            <p>
+                                456, Tech Park, Tonk Road<br>
+                                Jaipur, Rajasthan – 302018
+                            </p>
+
+                        </div>
+
+                       <div class="address-edit" 
+                             onclick="event.stopPropagation();openAddressModal(this.parentElement)"> 
+                             ✎ Edit
+                       </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DELIVERY TIME -->
+
+                <section class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-title-icon">
+                            ◷
+                        </div>
+
+                        <h2>
+                            Delivery Time
+                        </h2>
+
+                    </div>
+
+
+                    <div class="time-grid">
+
+                        <div class="time-option selected"
+                             onclick="selectTime(this)">
+
+                            <div class="time-radio"></div>
+
+                            <div class="time-icon">
+                                🛵
+                            </div>
+
+                            <strong>
+                                ASAP
+                            </strong>
+
+                            <small>
+                                20–30 mins
+                            </small>
+
+                        </div>
+
+
+                        <div class="time-option"
+                             onclick="selectTime(this)">
+
+                            <div class="time-radio"></div>
+
+                            <div class="time-icon">
+                                🕐
+                            </div>
+
+                            <strong>
+                                Later Today
+                            </strong>
+
+                            <small>
+                                1–2 hours
+                            </small>
+
+                        </div>
+
+
+                        <div class="time-option"
+                             onclick="selectTime(this)">
+
+                            <div class="time-radio"></div>
+
+                            <div class="time-icon">
+                                🕑
+                            </div>
+
+                            <strong>
+                                Tomorrow
+                            </strong>
+
+                            <small>
+                                Select time
+                            </small>
+
+                        </div>
+
+
+                        <div class="time-option"
+                             onclick="selectTime(this)">
+
+                            <div class="time-radio"></div>
+
+                            <div class="time-icon">
+                                📅
+                            </div>
+
+                            <strong>
+                                Schedule
+                            </strong>
+
+                            <small>
+                                Choose date & time
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PAYMENT -->
+
+                <section class="card">
+
+                    <div class="card-title">
+
+                        <div class="card-title-icon">
+                            💳
+                        </div>
+
+                        <h2>
+                            Payment Method
+                        </h2>
+
+                    </div>
+
+
+                    <div class="payment-grid">
+
+
+                        <div class="payment-option selected"
+                             onclick="selectPayment(this)">
+
+                            <div class="payment-radio"></div>
+
+                            <div class="payment-icon">
+                                💳
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Credit / Debit Card
+                                </strong>
+
+                                <small>
+                                    Visa, MasterCard, Rupay
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="payment-option"
+                             onclick="selectPayment(this)">
+
+                            <div class="payment-radio"></div>
+
+                            <div class="payment-icon">
+                                UPI
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    UPI
+                                </strong>
+
+                                <small>
+                                    Google Pay, PhonePe
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="payment-option"
+                             onclick="selectPayment(this)">
+
+                            <div class="payment-radio"></div>
+
+                            <div class="payment-icon">
+                                👛
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Wallet
+                                </strong>
+
+                                <small>
+                                    Paytm, Amazon Pay
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="payment-option"
+                             onclick="selectPayment(this)">
+
+                            <div class="payment-radio"></div>
+
+                            <div class="payment-icon">
+                                💵
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    Cash on Delivery
+                                </strong>
+
+                                <small>
+                                    Pay at your doorstep
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- ================= RIGHT ================= -->
+
+            <aside class="right-column">
+
+                <section class="card">
+
+                    <div class="card-header">
+
+                        <div class="card-title">
+
+                            <div class="card-title-icon">
+                                ☷
+                            </div>
+
+                            <h2>
+                                Order Summary
+                            </h2>
+
+                        </div>
+
+                        <span class="summary-header-right"
+                              id="summaryItems">
+                            0 Items
+                        </span>
+
+                    </div>
+
+
+                    <!-- JAVASCRIPT WILL PUT CART ITEMS HERE -->
+
+                    <div id="checkoutItems"></div>
+
+
+                    <!-- SUMMARY -->
+
+                    <div class="summary-lines">
+
+                        <div class="summary-row">
+
+                            <span>
+                                Subtotal
+                            </span>
+
+                            <span id="subtotal">
+                                ₹0
+                            </span>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Delivery Fee
+                            </span>
+
+                            <span id="deliveryFee">
+                                ₹0
+                            </span>
+
+                        </div>
+
+
+                        <div class="summary-row">
+
+                            <span>
+                                Taxes (5%)
+                            </span>
+
+                            <span id="tax">
+                                ₹0
+                            </span>
+
+                        </div>
+
+
+                        <div class="coupon">
+
+                            <div>
+                                🎟 &nbsp; Have a coupon code?
+                            </div>
+
+                            <button class="apply"
+                                    onclick="applyCoupon()">
+
+                                Apply ›
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="total-row">
+
+                            <strong>
+                                Total Amount
+                            </strong>
+
+                            <span class="total-amount"
+                                  id="totalAmount">
+
+                                ₹0
+
+                            </span>
+
+                        </div>
+
+
+                        <button class="place-order"
+                                id="placeOrderButton"
+                                onclick="placeOrder()">
+
+                            🔒 &nbsp; Place Order &nbsp; ›
+
+                        </button>
+
+
+                        <div class="secure">
+                            🛡 Secure & safe payment
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features">
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🛵
+            </div>
+
+            <div>
+
+                <h3>
+                    Fast Delivery
+                </h3>
+
+                <p>
+                    On time, every time
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🛡
+            </div>
+
+            <div>
+
+                <h3>
+                    Secure Payment
+                </h3>
+
+                <p>
+                    100% safe & secure
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ☎
+            </div>
+
+            <div>
+
+                <h3>
+                    24/7 Support
+                </h3>
+
+                <p>
+                    We're here to help
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ♥
+            </div>
+
+            <div>
+
+                <h3>
+                    Happy Customers
+                </h3>
+
+                <p>
+                    Loved by foodies
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-top">
+
+            <div class="footer-logo">
+
+                <div style="font-size:35px;">
+                    🍔
+                </div>
+
+                <div>
+
+                    <strong>
+                        Fresh<span>Bite</span>
+                    </strong>
+
+                    <small>
+                        Good Food Better Life
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="restraunts.html">
+                    Restaurants
+                </a>
+
+                <a href="menu.html">
+                    Menu
+                </a>
+
+                <a href="aboutus.html">
+                    About Us
+                </a>
+
+                <a href="contact.html">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2025 FreshBite.
+            All rights reserved.
+            Made with ❤️ for food lovers.
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= ADDRESS MODAL ================= -->
+
+    <div class="modal-overlay"
+         id="addressModal">
+
+        <div class="modal">
+
+            <h2>
+                Add / Edit Address
+            </h2>
+
+            <input id="addressName"
+                   type="text"
+                   placeholder="Address name (Home / Office)">
+
+            <input id="addressLine"
+                   type="text"
+                   placeholder="Street address">
+
+            <input id="city"
+                   type="text"
+                   placeholder="City, State - PIN">
+
+
+            <div class="modal-buttons">
+
+                <button class="cancel"
+                        onclick="closeAddressModal()">
+
+                    Cancel
+
+                </button>
+
+                <button class="save"
+                        onclick="saveAddress()">
+
+                    Save Address
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const loggedIn =
+        localStorage.getItem("freshBiteLoggedIn");
+
+       if (loggedIn !== "true") {
+       alert("Please login first!");
+       window.location.href = "login.html";
+}
+
+        /* ==========================================
+           SAME CART USED BY INDEX + SHOPPING CART
+           ========================================== */
+
+        let cart =
+            JSON.parse(
+                localStorage.getItem("freshBiteCart")
+            ) || [];
+
+
+        let couponApplied = false;
+
+
+        /* ==========================================
+           SAVE CART
+           ========================================== */
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "freshBiteCart",
+                JSON.stringify(cart)
+            );
+
+        }
+
+
+        /* ==========================================
+           UPDATE NAVBAR CART
+           ========================================== */
+
+        function updateCartCount() {
+
+            const count =
+                cart.reduce(function(total, item) {
+
+                    return total +
+                        Number(item.quantity || 1);
+
+                }, 0);
+
+
+            document.getElementById("cartCount")
+                .textContent = count;
+
+        }
+
+
+        /* ==========================================
+           SHOW CART ITEMS
+           ========================================== */
+
+        function showCheckoutCart() {
+
+            const container =
+                document.getElementById("checkoutItems");
+
+
+            const summaryItems =
+                document.getElementById("summaryItems");
+
+
+            /* EMPTY CART */
+
+            if (cart.length === 0) {
+
+                container.innerHTML = `
+
+                    <div class="empty-checkout">
+
+                        <div class="empty-icon">
+                            🛒
+                        </div>
+
+                        <h2>
+                            Your cart is empty
+                        </h2>
+
+                        <p>
+                            Please add some delicious food first.
+                        </p>
+
+                        <a href="index.html"
+                           class="home-btn">
+
+                            Go To Home
+
+                        </a>
+
+                    </div>
+
+                `;
+
+
+                summaryItems.textContent =
+                    "0 Items";
+
+
+                document.getElementById("subtotal")
+                    .textContent = "₹0";
+
+
+                document.getElementById("deliveryFee")
+                    .textContent = "₹0";
+
+
+                document.getElementById("tax")
+                    .textContent = "₹0";
+
+
+                document.getElementById("totalAmount")
+                    .textContent = "₹0";
+
+
+                document.getElementById("placeOrderButton")
+                    .style.display = "none";
+
+
+                return;
+
+            }
+
+
+            document.getElementById("placeOrderButton")
+                .style.display = "block";
+
+
+            container.innerHTML = "";
+
+
+            let totalItems = 0;
+
+
+            cart.forEach(function(item, index) {
+
+                const quantity =
+                    Number(item.quantity || 1);
+
+
+                totalItems += quantity;
+
+
+                /*
+                   If image exists, show image.
+                   Otherwise use food emoji.
+                */
+
+                const imageHTML = item.image
+                    ? `<img
+                            class="food-image"
+                            src="${item.image}"
+                            alt="${item.name}"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                       >
+                       <div class="food-image fallback-image"
+                            style="display:none;">
+                            🍽️
+                       </div>`
+                    : `
+                        <div class="food-image fallback-image">
+                            🍽️
+                        </div>
+                    `;
+
+
+                container.innerHTML += `
+
+                    <div class="order-item">
+
+                        ${imageHTML}
+
+
+                        <div class="item-info">
+
+                            <h3>
+                                ${item.name}
+                            </h3>
+
+                            <p>
+                                FreshBite • Delicious Food
+                            </p>
+
+                        </div>
+
+
+                        <div class="qty-control">
+
+                            <button
+                                class="qty-btn"
+                                onclick="changeQty(${index}, -1)">
+
+                                −
+
+                            </button>
+
+
+                            <span
+                                class="qty-number"
+                                id="checkoutQty${index}">
+
+                                ${quantity}
+
+                            </span>
+
+
+                            <button
+                                class="qty-btn plus"
+                                onclick="changeQty(${index}, 1)">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="item-price">
+
+                            ₹${Number(item.price) * quantity}
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            summaryItems.textContent =
+                totalItems +
+                (totalItems === 1 ? " Item" : " Items");
+
+
+            calculateTotal();
+
+        }
+
+
+        /* ==========================================
+           CHANGE QUANTITY
+           ========================================== */
+
+        function changeQty(index, change) {
+
+            if (!cart[index]) {
+                return;
+            }
+
+
+            let quantity =
+                Number(cart[index].quantity || 1);
+
+
+            quantity += change;
+
+
+            if (quantity <= 0) {
+
+                cart.splice(index, 1);
+
+            } else {
+
+                cart[index].quantity =
+                    quantity;
+
+            }
+
+
+            saveCart();
+
+            updateCartCount();
+
+            showCheckoutCart();
+
+        }
+
+
+        /* ==========================================
+           CALCULATE TOTAL
+           ========================================== */
+
+        function calculateTotal() {
+
+            let subtotal = 0;
+
+
+            cart.forEach(function(item) {
+
+                const quantity =
+                    Number(item.quantity || 1);
+
+                const price =
+                    Number(item.price || 0);
+
+                subtotal +=
+                    price * quantity;
+
+            });
+
+
+            let deliveryFee = 0;
+
+
+            /*
+              Delivery is free when cart is empty.
+              Otherwise ₹40.
+            */
+
+            if (subtotal > 0) {
+                deliveryFee = 40;
+            }
+
+
+            const tax =
+                Math.round(subtotal * 0.05);
+
+
+            let total =
+                subtotal +
+                deliveryFee +
+                tax;
+
+
+            if (couponApplied) {
+                total -= 50;
+
+                if (total < 0) {
+                    total = 0;
+                }
+            }
+
+
+            document.getElementById("subtotal")
+                .textContent =
+                "₹" + subtotal;
+
+
+            document.getElementById("deliveryFee")
+                .textContent =
+                "₹" + deliveryFee;
+
+
+            document.getElementById("tax")
+                .textContent =
+                "₹" + tax;
+
+
+            document.getElementById("totalAmount")
+                .textContent =
+                "₹" + total;
+
+        }
+
+
+        /* ==========================================
+           COUPON
+           ========================================== */
+
+        function applyCoupon() {
+
+            if (cart.length === 0) {
+
+                showToast(
+                    "Your cart is empty!"
+                );
+
+                return;
+            }
+
+
+            if (couponApplied) {
+
+                showToast(
+                    "Coupon already applied!"
+                );
+
+                return;
+            }
+
+
+            couponApplied = true;
+
+            calculateTotal();
+
+
+            showToast(
+                "Coupon applied! ₹50 discount added 🎉"
+            );
+
+        }
+
+
+       
+
+        /* ==========================================
+                   ADDRESS
+        ========================================== */
+
+           let editingAddress = null;
+
+
+/* ==========================================
+   SELECT ADDRESS
+   ========================================== */
+
+function selectAddress(element) {
+
+    document
+        .querySelectorAll(".address-option")
+        .forEach(function(item) {
+
+            item.classList.remove("selected");
+
+        });
+
+    element.classList.add("selected");
+
+    showToast("Delivery address selected ✓");
+}
+
+
+/* ==========================================
+   OPEN ADDRESS MODAL
+   ========================================== */
+
+function openAddressModal(element = null) {
+
+    editingAddress = element;
+
+    const modal = document.getElementById("addressModal");
+
+    const nameInput = document.getElementById("addressName");
+    const addressInput = document.getElementById("addressLine");
+    const cityInput = document.getElementById("city");
+
+
+    /* ==============================
+       EDIT EXISTING ADDRESS
+       ============================== */
+
+    if (element) {
+
+        const nameElement =
+            element.querySelector(".address-info h3");
+
+        const paragraph =
+            element.querySelector(".address-info p");
+
+
+        /* Address name */
+
+        let name = nameElement.childNodes[0]
+            ? nameElement.childNodes[0].textContent.trim()
+            : "";
+
+
+        /* Address text */
+
+        const lines =
+            paragraph.innerHTML
+                .replace(/<br\s*\/?>/gi, "\n")
+                .split("\n");
+
+
+        const address =
+            lines[0] ? lines[0].trim() : "";
+
+        const city =
+            lines[1] ? lines[1].trim() : "";
+
+
+        nameInput.value = name;
+        addressInput.value = address;
+        cityInput.value = city;
+
+    }
+
+    /* ==============================
+       ADD NEW ADDRESS
+       ============================== */
+
+    else {
+
+        nameInput.value = "";
+        addressInput.value = "";
+        cityInput.value = "";
+
+    }
+
+
+    modal.style.display = "flex";
+}
+
+
+/* ==========================================
+   CLOSE ADDRESS MODAL
+   ========================================== */
+
+function closeAddressModal() {
+
+    document.getElementById(
+        "addressModal"
+    ).style.display = "none";
+
+    editingAddress = null;
+
+}
+
+
+/* ==========================================
+   SAVE / UPDATE ADDRESS
+   ========================================== */
+
+function saveAddress() {
+
+    const name =
+        document
+            .getElementById("addressName")
+            .value
+            .trim();
+
+
+    const address =
+        document
+            .getElementById("addressLine")
+            .value
+            .trim();
+
+
+    const city =
+        document
+            .getElementById("city")
+            .value
+            .trim();
+
+
+    /* ==============================
+       VALIDATION
+       ============================== */
+
+    if (!name || !address || !city) {
+
+        showToast(
+            "Please fill all address fields"
+        );
+
+        return;
+    }
+
+
+    /* ==========================================
+       EDIT EXISTING ADDRESS
+       ========================================== */
+
+    if (editingAddress) {
+
+        const nameElement =
+            editingAddress.querySelector(
+                ".address-info h3"
+            );
+
+
+        const paragraph =
+            editingAddress.querySelector(
+                ".address-info p"
+            );
+
+
+        /* Keep Default badge if already present */
+
+        const defaultBadge =
+            nameElement.querySelector(
+                ".default-badge"
+            );
+
+
+        nameElement.innerHTML = "";
+
+
+        nameElement.appendChild(
+            document.createTextNode(name + " ")
+        );
+
+
+        if (defaultBadge) {
+
+            nameElement.appendChild(
+                defaultBadge
+            );
+
+        }
+
+
+        /* Update complete address */
+
+        paragraph.innerHTML =
+            address +
+            "<br>" +
+            city;
+
+
+        /* Select edited address */
+
+        document
+            .querySelectorAll(".address-option")
+            .forEach(function(item) {
+
+                item.classList.remove("selected");
+
+            });
+
+
+        editingAddress.classList.add("selected");
+
+
+        closeAddressModal();
+
+
+        showToast(
+            "Address updated successfully ✓"
+        );
+
+
+        return;
+    }
+
+
+    /* ==========================================
+       ADD NEW ADDRESS
+       ========================================== */
+
+    const addressContainer =
+        document.querySelector(
+            ".left-column .card:first-child"
+        );
+
+
+    if (!addressContainer) {
+
+        showToast("Address section not found");
+
+        return;
+
+    }
+
+
+    const newAddress =
+        document.createElement("div");
+
+
+    newAddress.className =
+        "address-option";
+
+
+    newAddress.onclick = function() {
+
+        selectAddress(this);
+
+    };
+
+
+    newAddress.innerHTML = `
+
+        <div class="radio"></div>
+
+        <div class="address-icon">
+            📍
+        </div>
+
+        <div class="address-info">
+
+            <h3>
+                ${name}
+            </h3>
+
+            <p>
+                ${address}<br>
+                ${city}
+            </p>
+
+        </div>
+
+        <div class="address-edit">
+            ✎ Edit
+        </div>
+
+    `;
+
+
+    /* Edit button */
+
+    const editButton =
+        newAddress.querySelector(
+            ".address-edit"
+        );
+
+
+    editButton.onclick = function(event) {
+
+        event.stopPropagation();
+
+        openAddressModal(newAddress);
+
+    };
+
+
+    /* Insert before the end of address card */
+
+    addressContainer.appendChild(
+        newAddress
+    );
+
+
+    /* Select newly added address */
+
+    document
+        .querySelectorAll(".address-option")
+        .forEach(function(item) {
+
+            item.classList.remove("selected");
+
+        });
+
+
+    newAddress.classList.add("selected");
+
+
+    closeAddressModal();
+
+
+    showToast(
+        "New address added successfully ✓"
+    );
+
+}
+        /* ==========================================
+           DELIVERY TIME
+           ========================================== */
+
+        function selectTime(element) {
+
+            document
+                .querySelectorAll(".time-option")
+                .forEach(function(item) {
+
+                    item.classList.remove("selected");
+
+                });
+
+
+            element.classList.add("selected");
+
+
+            showToast(
+                "Delivery time selected"
+            );
+
+        }
+
+
+        /* ==========================================
+           PAYMENT
+           ========================================== */
+
+        function selectPayment(element) {
+
+            document
+                .querySelectorAll(".payment-option")
+                .forEach(function(item) {
+
+                    item.classList.remove("selected");
+
+                });
+
+
+            element.classList.add("selected");
+
+
+            showToast(
+                "Payment method selected"
+            );
+
+        }
+
+
+        /* ==========================================
+           PLACE ORDER
+           ========================================== */
+
+        function placeOrder() {
+
+            if (cart.length === 0) {
+
+                showToast(
+                    "Your cart is empty!"
+                );
+
+                return;
+
+            }
+
+
+            const total =
+                document.getElementById(
+                    "totalAmount"
+                ).textContent;
+
+
+            showToast(
+                "Order placed successfully! 🎉"
+            );
+
+
+            setTimeout(function() {
+
+                alert(
+                    "Thank you for ordering from FreshBite! ❤️\n\n" +
+                    "Your order has been confirmed.\n\n" +
+                    "Total Amount: " + total
+                );
+
+
+                /*
+                  Order complete hone ke baad
+                  cart clear kar diya jayega.
+                */
+
+                localStorage.removeItem(
+                    "freshBiteCart"
+                );
+
+
+                cart = [];
+
+
+                window.location.href =
+                    "index.html";
+
+
+            }, 700);
+
+        }
+
+
+        /* ==========================================
+           TOAST
+           ========================================== */
+
+        function showToast(message) {
+
+            const oldToast =
+                document.querySelector(".toast");
+
+
+            if (oldToast) {
+                oldToast.remove();
+            }
+
+
+            const toast =
+                document.createElement("div");
+
+
+            toast.className = "toast";
+
+            toast.textContent = message;
+
+
+            document.body.appendChild(toast);
+
+
+            setTimeout(function() {
+
+                toast.remove();
+
+            }, 2000);
+
+        }
+
+
+        /* ==========================================
+           PAGE LOAD
+           ========================================== */
+
+        window.addEventListener(
+            "load",
+            function() {
+
+                updateCartCount();
+
+                showCheckoutCart();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

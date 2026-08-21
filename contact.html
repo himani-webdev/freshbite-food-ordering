@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshBite - Contact Us</title>
+
+    <style>
+        /* =========================================
+           BASIC RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FFF8F0;
+            color: #2D1B12;
+        }
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+            height: 70px;
+            width: 100%;
+            background: #2D1B12;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .logo .orange {
+            color: #FF6B35;
+        }
+
+        .chef {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            height: 100%;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FF6B35;
+        }
+
+        .nav-links a.active {
+            color: #FF6B35;
+        }
+
+        .nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+
+            bottom: 12px;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background: #FF6B35;
+
+            border-radius: 5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icon {
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .nav-icon:hover {
+            color: #FF6B35;
+        }
+
+        .cart {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+
+            top: -8px;
+            right: -10px;
+
+            background: #FF6B35;
+            color: white;
+
+            width: 17px;
+            height: 17px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            border: none;
+
+            background: #FF6B35;
+            color: white;
+
+            padding: 11px 22px;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #e95725;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+
+        .hero {
+            text-align: center;
+
+            padding: 35px 20px 25px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🍕";
+            position: absolute;
+
+            left: 35px;
+            top: 55px;
+
+            font-size: 50px;
+            opacity: 0.08;
+            transform: rotate(-20deg);
+        }
+
+        .hero::after {
+            content: "🥬";
+            position: absolute;
+
+            right: 40px;
+            top: 60px;
+
+            font-size: 50px;
+            opacity: 0.08;
+            transform: rotate(20deg);
+        }
+
+        .hero-tag {
+            display: inline-block;
+
+            background: #FFE5D7;
+            color: #E95725;
+
+            padding: 8px 18px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            line-height: 1;
+
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #FF6B35;
+        }
+
+        .hero p {
+            color: #5E4B40;
+            font-size: 18px;
+
+            margin-bottom: 12px;
+        }
+
+        .hero-line {
+            width: 50px;
+            height: 3px;
+
+            background: #FF6B35;
+
+            margin: auto;
+
+            border-radius: 10px;
+        }
+
+
+        /* =========================================
+           MAIN CONTACT AREA
+        ========================================= */
+
+        .contact-wrapper {
+            width: 87%;
+            max-width: 1350px;
+
+            margin: 0 auto 25px;
+
+            display: grid;
+
+            grid-template-columns: 1.15fr 0.95fr;
+
+            gap: 25px;
+        }
+
+
+        /* =========================================
+           LEFT SIDE
+        ========================================= */
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+
+            gap: 16px;
+        }
+
+        .card {
+            background: #FFFFFF;
+
+            border: 1px solid #F0DED0;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 5px 18px rgba(45, 27, 18, 0.06);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px 20px 12px;
+        }
+
+        .icon-circle {
+            width: 44px;
+            height: 44px;
+
+            background: #FF6B35;
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+
+            flex-shrink: 0;
+        }
+
+        .card-heading h2 {
+            font-size: 21px;
+
+            margin-bottom: 3px;
+        }
+
+        .card-heading p {
+            color: #78685E;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           MAP
+        ========================================= */
+
+        .map-card {
+            padding-bottom: 12px;
+        }
+
+        .map-container {
+            margin: 0 18px;
+
+            height: 235px;
+
+            border-radius: 11px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            background:
+                linear-gradient(135deg,
+                    #e7f0e3,
+                    #f6eee0);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+
+            border: none;
+        }
+
+        .map-location {
+            position: absolute;
+
+            top: 28px;
+            left: 35%;
+
+            background: white;
+
+            padding: 10px 18px 10px 12px;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 4px 15px rgba(0, 0, 0, 0.18);
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            z-index: 2;
+        }
+
+        .map-pin {
+            width: 35px;
+            height: 35px;
+
+            background: #FF4D2D;
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        .map-location strong {
+            font-size: 14px;
+        }
+
+        .map-location small {
+            display: block;
+
+            color: #777;
+
+            margin-top: 3px;
+        }
+
+
+        /* =========================================
+           HOURS + PHONE
+        ========================================= */
+
+        .small-cards {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 16px;
+        }
+
+        .info-card {
+            background: white;
+
+            border: 1px solid #F0DED0;
+
+            border-radius: 13px;
+
+            box-shadow:
+                0 5px 18px rgba(45, 27, 18, 0.06);
+
+            padding-bottom: 15px;
+        }
+
+        .info-card .card-heading {
+            padding-bottom: 10px;
+        }
+
+
+        /* HOURS */
+
+        .hours-list {
+            padding: 0 20px;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+
+            padding: 9px 0;
+
+            border-bottom: 1px solid #F0E5DD;
+
+            font-size: 14px;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row span:last-child {
+            font-weight: bold;
+        }
+
+
+        /* PHONE */
+
+        .phone-content {
+            padding: 0 20px;
+        }
+
+        .phone-number {
+            color: #FF6B35;
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            margin: 0 0 5px;
+        }
+
+        .phone-text {
+            color: #706057;
+
+            line-height: 1.4;
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+        }
+
+        .email-box {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding-top: 10px;
+
+            border-top: 1px solid #F0E5DD;
+        }
+
+        .email-icon {
+            width: 35px;
+            height: 35px;
+
+            background: #FF6B35;
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .email-box strong {
+            display: block;
+
+            margin-bottom: 3px;
+        }
+
+        .email-box span {
+            font-size: 13px;
+
+            color: #666;
+        }
+
+
+        /* =========================================
+           CONTACT FORM
+        ========================================= */
+
+        .form-card {
+            padding: 0 20px 20px;
+        }
+
+        .form-heading {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 14px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+
+            border: 1px solid #E5D9D0;
+
+            background: #FFFCF9;
+
+            border-radius: 9px;
+
+            padding: 14px 15px 14px 48px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 14px;
+
+            color: #2D1B12;
+
+            transition: 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: #FF6B35;
+
+            box-shadow:
+                0 0 0 3px rgba(255, 107, 53, 0.10);
+        }
+
+        .input-group textarea {
+            height: 120px;
+
+            resize: vertical;
+        }
+
+        .input-icon {
+            position: absolute;
+
+            left: 16px;
+            top: 14px;
+
+            color: #777;
+
+            font-size: 17px;
+
+            z-index: 1;
+        }
+
+        .input-group textarea+.input-icon {
+            top: 17px;
+        }
+
+        .send-btn {
+            width: 100%;
+
+            border: none;
+
+            margin-top: 14px;
+
+            padding: 14px;
+
+            background:
+                linear-gradient(90deg,
+                    #FF6B35,
+                    #FF7840);
+
+            color: white;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 7px 18px rgba(255, 107, 53, 0.25);
+        }
+
+
+        /* =========================================
+           CTA
+        ========================================= */
+
+        .cta {
+            width: 91%;
+            max-width: 1400px;
+
+            min-height: 105px;
+
+            margin: 20px auto;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(90deg,
+                    #FF9A15,
+                    #FF6B35);
+
+            display: flex;
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 20px 7%;
+
+            color: white;
+
+            overflow: hidden;
+
+            position: relative;
+        }
+
+        .cta-food {
+            font-size: 75px;
+
+            transform: rotate(-8deg);
+        }
+
+        .cta-content small {
+            display: block;
+
+            letter-spacing: 2px;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+        }
+
+        .cta-content h2 {
+            font-size: 29px;
+
+            margin-bottom: 5px;
+        }
+
+        .cta-content p {
+            font-size: 14px;
+        }
+
+        .visit-btn {
+            background: transparent;
+
+            border: 2px solid white;
+
+            color: white;
+
+            padding: 11px 27px;
+
+            border-radius: 25px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .visit-btn:hover {
+            background: white;
+
+            color: #FF6B35;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            background: #2D1B12;
+
+            color: white;
+
+            padding: 28px 7% 18px;
+        }
+
+        .footer-top {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding-bottom: 20px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .footer-logo {
+            font-size: 27px;
+
+            font-weight: bold;
+        }
+
+        .footer-logo span {
+            color: #FF6B35;
+        }
+
+        .footer-links {
+            display: flex;
+
+            gap: 22px;
+        }
+
+        .footer-links a {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #FF6B35;
+        }
+
+        .social-icons {
+            display: flex;
+
+            gap: 13px;
+        }
+
+        .social-icons a {
+            width: 32px;
+            height: 32px;
+
+            background: rgba(255, 255, 255, 0.9);
+
+            color: #2D1B12;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+
+            color: #CDBEB5;
+
+            font-size: 13px;
+
+            margin-top: 17px;
+        }
+
+
+        /* =========================================
+           TOAST MESSAGE
+        ========================================= */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+            bottom: 25px;
+
+            background: #2D1B12;
+
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 8px;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transform: translateY(20px);
+
+            transition: 0.3s;
+
+            z-index: 2000;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast.show {
+            opacity: 1;
+
+            visibility: visible;
+
+            transform: translateY(0);
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .contact-wrapper {
+                width: 92%;
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                height: auto;
+
+                padding: 12px 5%;
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+            }
+
+            .nav-links {
+                order: 3;
+
+                width: 100%;
+
+                height: 35px;
+
+                justify-content: center;
+
+                overflow-x: auto;
+            }
+
+            .nav-right {
+                margin-left: auto;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .cta {
+                width: 92%;
+
+                padding: 20px 5%;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .chef {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .login-btn {
+                padding: 9px 15px;
+            }
+
+            .hero {
+                padding-top: 30px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .small-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group.full {
+                grid-column: auto;
+            }
+
+            .cta {
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 15px;
+            }
+
+            .cta-food {
+                display: none;
+            }
+
+            .cta-content h2 {
+                font-size: 24px;
+            }
+
+            .footer-top {
+                flex-direction: column;
+
+                gap: 20px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .map-location {
+                left: 15%;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span class="chef">👨‍🍳</span>
+
+            Fresh<span class="orange">Bite</span>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">⌂Home</a>
+
+            <a href="restraunts.html">Restaurants</a>
+
+            <a href="menu.html">Menu</a>
+
+            <a href="checkout.html">Checkout Page</a>
+
+            <a href="aboutus.html">About Us</a>
+
+            <a href="contact.html" class="active">
+
+                Contact Us
+
+            </a>
+
+        </nav>
+
+
+        <div class="nav-right">
+
+            <span class="nav-icon">
+                🔍
+            </span>
+
+
+            <span class="nav-icon cart" onclick="window.location.href='shoppingcart.html'">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </span>
+
+            <a href="login.html">
+                <button class="login-btn">
+                    Login
+                </button>
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="hero" id="contact">
+
+        <div class="hero-tag">
+
+            ❤️ &nbsp; We'd Love to Hear From You
+
+        </div>
+
+
+        <h1>
+
+            Contact <span>Us</span>
+
+        </h1>
+
+
+        <p>
+
+            Have a question, suggestion or just want
+            to say hello? We're here for you!
+
+        </p>
+
+
+        <div class="hero-line"></div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CONTACT WRAPPER
+    ========================================== -->
+
+    <main class="contact-wrapper">
+
+
+        <!-- =====================================
+             LEFT COLUMN
+        ====================================== -->
+
+        <div class="left-column">
+
+
+            <!-- LOCATION -->
+
+            <div class="card map-card">
+
+
+                <div class="card-heading">
+
+                    <div class="icon-circle">
+                        📍
+                    </div>
+
+
+                    <div>
+
+                        <h2>
+                            Our Location
+                        </h2>
+
+                        <p>
+                            Visit us at our restaurant
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="map-container">
+
+                    <!-- OpenStreetMap -->
+
+                    <iframe
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=75.80%2C22.68%2C75.90%2C22.76&amp;layer=mapnik&amp;marker=22.7196%2C75.8577"
+                        loading="lazy">
+                    </iframe>
+
+
+                    <div class="map-location">
+
+                        <div class="map-pin">
+                            📍
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                FreshBite Restaurant
+                            </strong>
+
+                            <small>
+                                123 Foodie Street, Indore, MP
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- HOURS + PHONE -->
+
+            <div class="small-cards">
+
+
+                <!-- HOURS -->
+
+                <div class="info-card">
+
+
+                    <div class="card-heading">
+
+                        <div class="icon-circle">
+                            🕐
+                        </div>
+
+
+                        <div>
+
+                            <h2>
+                                Our Hours
+                            </h2>
+
+                            <p>
+                                We're open for you
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hours-list">
+
+
+                        <div class="hours-row">
+
+                            <span>
+                                Monday - Friday
+                            </span>
+
+                            <span>
+                                11:00 AM - 11:00 PM
+                            </span>
+
+                        </div>
+
+
+                        <div class="hours-row">
+
+                            <span>
+                                Saturday
+                            </span>
+
+                            <span>
+                                10:00 AM - 12:00 AM
+                            </span>
+
+                        </div>
+
+
+                        <div class="hours-row">
+
+                            <span>
+                                Sunday
+                            </span>
+
+                            <span>
+                                10:00 AM - 11:00 PM
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="info-card">
+
+
+                    <div class="card-heading">
+
+                        <div class="icon-circle">
+                            📞
+                        </div>
+
+
+                        <div>
+
+                            <h2>
+                                Call Us
+                            </h2>
+
+                            <p>
+                                We're just a call away
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="phone-content">
+
+                        <div class="phone-number">
+
+                            +91 98765 43210
+
+                        </div>
+
+
+                        <p class="phone-text">
+
+                            For orders, reservations
+                            and general inquiries
+
+                        </p>
+
+
+                        <div class="email-box">
+
+                            <div class="email-icon">
+                                ✉
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Email Us
+                                </strong>
+
+                                <span>
+                                    hello@freshbite.com
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             CONTACT FORM
+        ====================================== -->
+
+        <div class="card form-card">
+
+
+            <div class="card-heading form-heading">
+
+                <div class="icon-circle">
+                    ➤
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Send Us a Message
+                    </h2>
+
+                    <p>
+                        Fill out the form and we'll
+                        get back to you soon!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form id="contactForm">
+
+
+                <div class="form-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="input-group">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+                        <input type="text" id="name" placeholder="Your Name" required>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="input-group">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+                        <input type="email" id="email" placeholder="Your Email" required>
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="input-group full">
+
+                        <span class="input-icon">
+                            📞
+                        </span>
+
+                        <input type="tel" id="phone" placeholder="Your Phone Number" required>
+
+                    </div>
+
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="input-group full">
+
+                        <span class="input-icon">
+                            🏷
+                        </span>
+
+                        <select id="subject" required>
+
+                            <option value="">
+                                Select Subject
+                            </option>
+
+                            <option value="order">
+                                Order Related
+                            </option>
+
+                            <option value="reservation">
+                                Reservation
+                            </option>
+
+                            <option value="feedback">
+                                Feedback
+                            </option>
+
+                            <option value="complaint">
+                                Complaint
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="input-group full">
+
+                        <span class="input-icon">
+                            💬
+                        </span>
+
+                        <textarea id="message" placeholder="Your Message" required></textarea>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <button type="submit" class="send-btn">
+
+                    ✈ &nbsp; Send Message
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         CTA
+    ========================================== -->
+
+    <section class="cta">
+
+
+        <div class="cta-food">
+            🥗
+        </div>
+
+
+        <div class="cta-content">
+
+            <small>
+                LET'S CREATE MORE
+            </small>
+
+            <h2>
+                Good Food, Better Together!
+            </h2>
+
+            <p>
+                Visit us or get in touch —
+                we'd love to serve you.
+            </p>
+
+        </div>
+
+
+        <button class="visit-btn" onclick="planVisit()">
+
+            Plan Your Visit
+            &nbsp; →
+
+        </button>
+
+
+        <div class="cta-food">
+            🍅
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+
+        <div class="footer-top">
+
+
+            <div class="footer-logo">
+
+                👨‍🍳 Fresh<span>Bite</span>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">
+                    >⌂ Home
+                </a>
+
+                <a href="#">
+                    🍴Restaurants
+                </a>
+
+                <a href="menu.html">
+                    Menu
+                </a>
+
+                <a href="checkout.html">
+                   CheckOut Page
+                </a>
+
+                <a href="aboutus.html">
+                    About Us
+                </a>
+
+                <a href="contact.html">
+                    Contact Us
+                </a>
+
+            </div>
+
+
+            <div class="social-icons">
+
+                <a href="#">
+                    f
+                </a>
+
+                <a href="#">
+                    ◎
+                </a>
+
+                <a href="#">
+                    ♥
+                </a>
+
+                <a href="#">
+                    ▶
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 FreshBite. All rights reserved.
+            Made with ❤️ for food lovers.
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =========================================
+         TOAST
+    ========================================== -->
+
+    <div class="toast" id="toast">
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        // ================= CART COUNT =================
+
+        function updateCartCount() {
+
+            const cart =
+                JSON.parse(
+                    localStorage.getItem("freshBiteCart")
+                ) || [];
+
+            const count = cart.reduce(function (total, item) {
+
+                return total + Number(item.quantity || 1);
+
+            }, 0);
+
+            document.getElementById("cartCount").textContent = count;
+        }
+
+        updateCartCount();
+
+
+        /* =========================================
+           SHOW TOAST
+        ========================================== */
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById("toast");
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+
+            setTimeout(function () {
+
+                toast.classList.remove("show");
+
+            }, 2500);
+
+        }
+
+
+
+        /* =========================================
+           LOGIN BUTTON
+        ========================================== */
+
+        function login() {
+
+            showToast(
+                "Login feature coming soon! 😊"
+            );
+
+        }
+
+
+
+        /* =========================================
+           PLAN YOUR VISIT
+        ========================================== */
+
+        function planVisit() {
+
+            document
+                .querySelector(".map-container")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+
+            showToast(
+                "Find us easily on the map! 📍"
+            );
+
+        }
+
+
+
+        /* =========================================
+           CONTACT FORM
+        ========================================== */
+
+        document
+            .getElementById("contactForm")
+            .addEventListener(
+                "submit",
+                function (event) {
+
+                    event.preventDefault();
+
+
+                    const name =
+                        document
+                            .getElementById("name")
+                            .value
+                            .trim();
+
+
+                    const email =
+                        document
+                            .getElementById("email")
+                            .value
+                            .trim();
+
+
+                    const phone =
+                        document
+                            .getElementById("phone")
+                            .value
+                            .trim();
+
+
+                    const subject =
+                        document
+                            .getElementById("subject")
+                            .value;
+
+
+                    const message =
+                        document
+                            .getElementById("message")
+                            .value
+                            .trim();
+
+
+
+                    /* VALIDATION */
+
+                    if (
+                        name === "" ||
+                        email === "" ||
+                        phone === "" ||
+                        subject === "" ||
+                        message === ""
+                    ) {
+
+                        showToast(
+                            "Please fill all the fields! ⚠️"
+                        );
+
+                        return;
+
+                    }
+
+
+
+                    /* EMAIL VALIDATION */
+
+                    const emailPattern =
+                        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+                    if (
+                        !emailPattern.test(email)
+                    ) {
+
+                        showToast(
+                            "Please enter a valid email! ⚠️"
+                        );
+
+                        return;
+
+                    }
+
+
+
+                    /* PHONE VALIDATION */
+
+                    const phonePattern =
+                        /^[0-9+\-\s]{10,15}$/;
+
+
+                    if (
+                        !phonePattern.test(phone)
+                    ) {
+
+                        showToast(
+                            "Please enter a valid phone number! ⚠️"
+                        );
+
+                        return;
+
+                    }
+
+
+
+                    /* SUCCESS */
+
+                    showToast(
+                        "Message sent successfully! ❤️"
+                    );
+
+
+                    /* CLEAR FORM */
+
+                    document
+                        .getElementById("contactForm")
+                        .reset();
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>

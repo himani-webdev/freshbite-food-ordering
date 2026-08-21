@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshBite - About Us</title>
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #FFF8F0;
+            color: #2D1B12;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            width: 100%;
+            height: 70px;
+            background-color: #2D1B12;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        .logo span {
+            color: #FF6B35;
+        }
+
+
+        .chef-icon {
+            margin-right: 5px;
+        }
+
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            height: 100%;
+        }
+
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+            color: #FF6B35;
+        }
+
+
+        .nav-links a.active {
+            color: #FF6B35;
+        }
+
+
+        .nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+
+            bottom: 12px;
+            left: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background-color: #FF6B35;
+
+            border-radius: 5px;
+        }
+
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+
+        .nav-icon {
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+
+        .nav-icon:hover {
+            color: #FF6B35;
+        }
+
+
+        .login-btn {
+            border: none;
+
+            background-color: #FF6B35;
+            color: white;
+
+            padding: 11px 22px;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .login-btn:hover {
+            background-color: #e95725;
+        }
+
+
+        /* =========================
+           HERO SECTION
+        ========================= */
+
+        .about-hero {
+            min-height: 370px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 45px 8%;
+
+            background-color: #FFF8F0;
+        }
+
+
+        .hero-content {
+            width: 50%;
+        }
+
+
+        .story-tag {
+            display: inline-block;
+
+            background-color: #FFE5D7;
+
+            color: #E95725;
+
+            padding: 8px 16px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+
+        .hero-content h1 {
+            font-size: 58px;
+            line-height: 1;
+
+            margin-bottom: 15px;
+        }
+
+
+        .hero-content h1 span {
+            color: #FF6B35;
+        }
+
+
+        .hero-content h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+
+        .hero-content p {
+            color: #5E4B40;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            max-width: 550px;
+        }
+
+
+        /* HERO IMAGE */
+
+        .hero-image-container {
+            width: 45%;
+
+            position: relative;
+
+            display: flex;
+            justify-content: center;
+        }
+
+
+        .hero-image {
+            width: 450px;
+            height: 270px;
+
+            object-fit: cover;
+
+            border-radius: 35px;
+
+            box-shadow:
+                0 15px 30px rgba(45, 27, 18, 0.15);
+        }
+
+
+        .hero-badge {
+            position: absolute;
+
+            right: 0;
+            bottom: 5px;
+
+            background-color: #FF6B35;
+
+            color: white;
+
+            padding: 18px 22px;
+
+            border-radius: 15px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            transform: rotate(-3deg);
+
+            box-shadow:
+                0 5px 15px rgba(45, 27, 18, 0.15);
+        }
+
+
+        /* =========================
+           STORY SECTION
+        ========================= */
+
+        .story-section {
+            background-color: white;
+
+            padding: 65px 8%;
+
+            display: flex;
+            align-items: center;
+
+            gap: 60px;
+        }
+
+
+        .story-image {
+            width: 48%;
+        }
+
+
+        .story-image img {
+            width: 100%;
+
+            height: 350px;
+
+            object-fit: cover;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 25px rgba(45, 27, 18, 0.12);
+        }
+
+
+        .story-content {
+            flex: 1;
+        }
+
+
+        .section-label {
+            color: #FF6B35;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .story-content h2 {
+            font-size: 40px;
+
+            line-height: 1.15;
+
+            margin-bottom: 20px;
+        }
+
+
+        .story-content p {
+            color: #5E4B40;
+
+            line-height: 1.7;
+
+            margin-bottom: 13px;
+
+            font-size: 15px;
+        }
+
+
+        .journey-btn {
+            margin-top: 8px;
+
+            padding: 11px 23px;
+
+            background-color: transparent;
+
+            color: #E95725;
+
+            border: 2px solid #FF6B35;
+
+            border-radius: 25px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .journey-btn:hover {
+            background-color: #FF6B35;
+            color: white;
+        }
+
+
+        /* =========================
+           STATISTICS
+        ========================= */
+
+        .stats {
+            margin: 0 8% 55px;
+
+            padding: 30px 20px;
+
+            background-color: #FFF1E5;
+
+            border-radius: 15px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .stat {
+            text-align: center;
+
+            border-right:
+                1px solid #EBCDB8;
+        }
+
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+
+        .stat-icon {
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .stat h3 {
+            font-size: 28px;
+
+            margin-bottom: 5px;
+
+            color: #2D1B12;
+        }
+
+
+        .stat p {
+            color: #70594C;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           TEAM SECTION
+        ========================= */
+
+        .team-section {
+            padding: 15px 8% 65px;
+
+            text-align: center;
+
+            background-color: #FFF8F0;
+        }
+
+
+        .team-section h2 {
+            font-size: 40px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .section-subtitle {
+            color: #70594C;
+
+            margin-bottom: 32px;
+
+            font-size: 15px;
+        }
+
+
+        .team-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .team-card {
+            background-color: white;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 18px rgba(45, 27, 18, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .team-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 12px 25px rgba(45, 27, 18, 0.14);
+        }
+
+
+        .team-card img {
+            width: 100%;
+
+            height: 230px;
+
+            object-fit: cover;
+        }
+
+
+        .team-info {
+            padding: 17px;
+        }
+
+
+        .team-info h3 {
+            font-size: 19px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .role {
+            color: #FF6B35;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        .team-info p {
+            color: #70594C;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           AWARDS
+        ========================= */
+
+        .awards-section {
+            background-color: white;
+
+            padding: 60px 8%;
+
+            text-align: center;
+        }
+
+
+        .awards-section h2 {
+            font-size: 40px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .awards-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+
+            margin-top: 30px;
+        }
+
+
+        .award-card {
+            background-color: #FFF8F0;
+
+            border: 1px solid #F0D8C6;
+
+            border-radius: 13px;
+
+            padding: 25px;
+
+            display: flex;
+
+            align-items: center;
+
+            text-align: left;
+
+            gap: 18px;
+
+            transition: 0.3s;
+        }
+
+
+        .award-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 8px 20px rgba(45, 27, 18, 0.08);
+        }
+
+
+        .award-icon {
+            font-size: 40px;
+
+            min-width: 55px;
+        }
+
+
+        .award-card h3 {
+            font-size: 18px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .award-card p {
+            color: #70594C;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           CTA SECTION
+        ========================= */
+
+        .cta {
+            margin: 35px 7% 0;
+
+            min-height: 140px;
+
+            padding: 25px 6%;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(90deg,
+                    #FF6B35,
+                    #FF7900);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+        }
+
+
+        .cta small {
+            font-size: 12px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .cta h2 {
+            font-size: 31px;
+
+            margin-top: 7px;
+        }
+
+
+        .order-btn {
+            background-color: transparent;
+
+            border: 2px solid white;
+
+            color: white;
+
+            padding: 11px 25px;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        .order-btn:hover {
+            background-color: white;
+
+            color: #FF6B35;
+        }
+
+
+        .cta-image {
+            width: 150px;
+
+            height: 100px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background-color: #2D1B12;
+
+            color: white;
+
+            margin-top: 20px;
+
+            padding: 35px 8% 20px;
+        }
+
+
+        .footer-content {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding-bottom: 22px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.15);
+        }
+
+
+        .footer-logo {
+            font-size: 27px;
+
+            font-weight: bold;
+        }
+
+
+        .footer-logo span {
+            color: #FF6B35;
+        }
+
+
+        .footer-links {
+            display: flex;
+
+            gap: 25px;
+        }
+
+
+        .footer-links a {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .footer-links a:hover {
+            color: #FF6B35;
+        }
+
+
+        .copyright {
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #C9BDB6;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           TOAST MESSAGE
+        ========================= */
+
+        .toast {
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            background-color: #2D1B12;
+
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 7px;
+
+            opacity: 0;
+
+            transform: translateY(20px);
+
+            transition: 0.3s;
+
+            pointer-events: none;
+
+            z-index: 2000;
+        }
+
+
+        .toast.show {
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1100px) {
+
+            .nav-links {
+                gap: 18px;
+            }
+
+            .team-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .awards-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                height: auto;
+
+                padding: 13px 5%;
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+            }
+
+
+            .nav-links {
+                order: 3;
+
+                width: 100%;
+
+                height: 40px;
+
+                justify-content: center;
+
+                overflow-x: auto;
+            }
+
+
+            .about-hero {
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 30px;
+            }
+
+
+            .hero-content {
+                width: 100%;
+            }
+
+
+            .hero-image-container {
+                width: 100%;
+            }
+
+
+            .story-section {
+                flex-direction: column;
+            }
+
+
+            .story-image {
+                width: 100%;
+            }
+
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .stat {
+                border-right: none;
+            }
+
+
+            .cta {
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+
+            .cta-image {
+                display: none;
+            }
+
+
+            .footer-content {
+                flex-direction: column;
+
+                gap: 20px;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            .logo {
+                font-size: 23px;
+            }
+
+
+            .nav-links {
+                gap: 15px;
+            }
+
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+
+            .hero-content h1 {
+                font-size: 43px;
+            }
+
+
+            .hero-image {
+                width: 100%;
+
+                height: 230px;
+            }
+
+
+            .hero-badge {
+                display: none;
+            }
+
+
+            .story-section {
+                padding: 45px 5%;
+            }
+
+
+            .story-content h2 {
+                font-size: 30px;
+            }
+
+
+            .stats {
+                margin-left: 5%;
+                margin-right: 5%;
+            }
+
+
+            .team-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .awards-section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .cta {
+                margin-left: 5%;
+                margin-right: 5%;
+            }
+
+
+            .footer-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span class="chef-icon">👨‍🍳</span>
+
+            Fresh<span>Bite</span>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="restraunts.html">
+                Restrauntss
+            </a>
+
+            <a href="menu.html">
+                Menu
+            </a>
+
+            <a href="checkout.html">
+                Checkout Page
+            </a>
+
+            <a href="aboutus.html" class="active">
+                About Us
+            </a>
+
+            <a href="contact.html">
+                Contact Us
+            </a>
+
+        </nav>
+
+
+        <div class="nav-right">
+
+            <span class="nav-icon" onclick="searchMessage()">
+                🔍
+            </span>
+
+            <a href="shoppingcart.html" class="nav-icon" style="position: relative;">
+                🛒
+                <span id="cartCount" style="
+                    position: absolute;
+                    top: -8px;
+                    right: -10px;
+                    background: #FF6B35;
+                    color: white;
+                     width: 18px;
+                     height: 18px;
+                     border-radius: 50%;
+                     font-size: 11px;
+                    display: flex;
+                    align-items: center;
+                     justify-content: center;
+    ">0</span>
+            </a>
+
+            <button class="login-btn" id="accountButton" onclick="accountAction()">
+
+                Login
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="about-hero" id="about">
+
+
+        <div class="hero-content">
+
+
+            <span class="story-tag">
+
+                ❤️ Our Story, Our Passion
+
+            </span>
+
+
+            <h1>
+
+                About
+                <span>Us</span>
+
+            </h1>
+
+
+            <h3>
+
+                Good Food Brings People Together
+
+            </h3>
+
+
+            <p>
+
+                At FreshBite, we believe food is not
+                just a meal. It is a happy moment,
+                a shared experience and a story that
+                brings people closer.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="hero-image-container">
+
+
+            <img class="hero-image"
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80"
+                alt="Fresh healthy food">
+
+
+            <div class="hero-badge">
+
+                Better Food<br>
+                Better Together
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         RESTAURANT STORY
+    ========================== -->
+
+    <section class="story-section">
+
+
+        <div class="story-image">
+
+            <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80"
+                alt="Restaurant">
+
+        </div>
+
+
+        <div class="story-content">
+
+
+            <div class="section-label">
+
+                — OUR STORY —
+
+            </div>
+
+
+            <h2>
+
+                From a Small Kitchen
+                to Your Favourite Table
+
+            </h2>
+
+
+            <p>
+
+                FreshBite started with a simple dream —
+                to serve fresh, delicious and high-quality
+                food made with love.
+
+            </p>
+
+
+            <p>
+
+                What began as a small kitchen has grown
+                into a trusted name, bringing smiles to
+                thousands of food lovers.
+
+            </p>
+
+
+            <p>
+
+                Our journey is filled with passion,
+                hard work and the support of our amazing
+                customers.
+
+            </p>
+
+
+            <button class="journey-btn" onclick="journeyMessage()">
+
+                Our Journey →
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         STATS
+    ========================== -->
+
+    <section class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🍲
+            </div>
+
+            <h3>
+                50,000+
+            </h3>
+
+            <p>
+                Happy Customers
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🏪
+            </div>
+
+            <h3>
+                25+
+            </h3>
+
+            <p>
+                Restaurant Partners
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                ❤️
+            </div>
+
+            <h3>
+                100+
+            </h3>
+
+            <p>
+                Delicious Dishes
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                ⭐
+            </div>
+
+            <h3>
+                5+
+            </h3>
+
+            <p>
+                Years of Trust
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         TEAM
+    ========================== -->
+
+    <section class="team-section">
+
+
+        <div class="section-label">
+
+            — OUR TEAM —
+
+        </div>
+
+
+        <h2>
+
+            The People Behind FreshBite
+
+        </h2>
+
+
+        <p class="section-subtitle">
+
+            A passionate team working together
+            to serve you the best food and experience.
+
+        </p>
+
+
+        <div class="team-grid">
+
+
+            <div class="team-card">
+
+
+                <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=600&q=80"
+                    alt="Head Chef">
+
+
+                <div class="team-info">
+
+                    <h3>
+                        Rohan Sharma
+                    </h3>
+
+                    <div class="role">
+                        Head Chef
+                    </div>
+
+                    <p>
+                        Creates magic with flavors
+                        and fresh ingredients.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="team-card">
+
+
+                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=600&q=80"
+                    alt="Operations Manager">
+
+
+                <div class="team-info">
+
+                    <h3>
+                        Priya Verma
+                    </h3>
+
+                    <div class="role">
+                        Operations Manager
+                    </div>
+
+                    <p>
+                        Ensures the best experience
+                        for every customer.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="team-card">
+
+
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80"
+                    alt="Co-Founder">
+
+
+                <div class="team-info">
+
+                    <h3>
+                        Amit Singh
+                    </h3>
+
+                    <div class="role">
+                        Co-Founder
+                    </div>
+
+                    <p>
+                        Dreams big and builds
+                        better together.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="team-card">
+
+
+                <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?auto=format&fit=crop&w=600&q=80"
+                    alt="Marketing Head">
+
+
+                <div class="team-info">
+
+                    <h3>
+                        Neha Kapoor
+                    </h3>
+
+                    <div class="role">
+                        Marketing Head
+                    </div>
+
+                    <p>
+                        Spreads the word and keeps
+                        the FreshBite vibe alive.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         AWARDS
+    ========================== -->
+
+    <section class="awards-section">
+
+
+        <div class="section-label">
+
+            — OUR AWARDS —
+
+        </div>
+
+
+        <h2>
+
+            Recognized for Our
+            Taste & Service
+
+        </h2>
+
+
+        <p class="section-subtitle">
+
+            Proud moments that keep us motivated
+            to do better every day.
+
+        </p>
+
+
+        <div class="awards-grid">
+
+
+            <div class="award-card">
+
+                <div class="award-icon">
+                    🏆
+                </div>
+
+                <div>
+
+                    <h3>
+                        Best Food Startup
+                    </h3>
+
+                    <p>
+                        Food & Hospitality Awards
+                        <br>
+                        2021
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="award-card">
+
+                <div class="award-icon">
+                    ⭐
+                </div>
+
+                <div>
+
+                    <h3>
+                        Customer Choice
+                    </h3>
+
+                    <p>
+                        People's Food Awards
+                        <br>
+                        2022
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="award-card">
+
+                <div class="award-icon">
+                    🥇
+                </div>
+
+                <div>
+
+                    <h3>
+                        Excellence in Service
+                    </h3>
+
+                    <p>
+                        Restaurant Business Awards
+                        <br>
+                        2023
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CTA
+    ========================== -->
+
+    <section class="cta">
+
+
+        <div>
+
+            <small>
+                LET'S CREATE MORE
+            </small>
+
+            <h2>
+                Good Food, Happy Moments!
+            </h2>
+
+        </div>
+
+
+        <button class="order-btn" onclick="window.location.href='menu.html'">
+
+            Order Now →
+
+        </button>
+
+
+        <img class="cta-image"
+            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80"
+            alt="Pizza">
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+
+        <div class="footer-content">
+
+
+            <div class="footer-logo">
+
+                👨‍🍳 Fresh<span>Bite</span>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+                <a href="restraunts.html">
+                    🍴Restraunts
+                </a>
+
+                <a href="menu.html">
+                    Menu
+                </a>
+
+                <a href="checkout.html">
+                    CheckOut Page
+                </a>
+
+                <a href="aboutus.html">
+                    About Us
+                </a>
+
+                <a href="contact.html">
+                    Contact Us
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 FreshBite.
+            All Rights Reserved.
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =========================
+         TOAST
+    ========================== -->
+
+    <div class="toast" id="toast">
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        // ================= CART COUNT =================
+
+        function updateCartCount() {
+
+            const cart =
+                JSON.parse(
+                    localStorage.getItem("freshBiteCart")
+                ) || [];
+
+            const count = cart.reduce(function (total, item) {
+
+                return total + Number(item.quantity || 1);
+
+            }, 0);
+
+            document.getElementById("cartCount").textContent = count;
+        }
+
+        updateCartCount();
+
+
+        // ================= CURRENT USER =================
+
+        const currentUser = JSON.parse(
+            localStorage.getItem("freshBiteCurrentUser")
+        );
+
+        const accountButton =
+            document.getElementById("accountButton");
+
+        if (currentUser) {
+
+            accountButton.textContent = "Account";
+
+        } else {
+
+            accountButton.textContent = "Login";
+
+        }
+
+
+        // ================= ACCOUNT ACTION =================
+
+        function accountAction() {
+
+            if (currentUser) {
+
+                window.location.href = "useraccount.html";
+
+            } else {
+
+                window.location.href = "login.html";
+
+            }
+
+        }
+
+
+        function showToast(message) {
+
+            let toast =
+                document.getElementById("toast");
+
+            toast.innerText = message;
+
+            toast.classList.add("show");
+
+            setTimeout(function () {
+
+                toast.classList.remove("show");
+
+            }, 2500);
+
+        }
+
+
+
+
+
+
+
+        function searchMessage() {
+
+            showToast(
+                "Search feature coming soon! 🔍"
+            );
+
+        }
+
+
+
+
+
+
+
+        function journeyMessage() {
+
+            showToast(
+                "FreshBite started with a small dream ❤️"
+            );
+
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>

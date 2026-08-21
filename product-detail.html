@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshBite - Product Details</title>
+
+
+    <style>
+        /* =========================================
+           BASIC RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FFF8F0;
+            color: #2D1B12;
+        }
+
+
+        /* =========================================
+           TOP BAR
+        ========================================= */
+
+        .top-bar {
+
+            height: 45px;
+
+            background: #2D1B12;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            font-size: 14px;
+        }
+
+
+        .top-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        .top-item span {
+            color: #FF6B35;
+        }
+
+
+
+        /* =========================================
+           NAVBAR
+        ========================================= */
+
+        .navbar {
+
+            width: 100%;
+
+            height: 75px;
+
+            background: #FFF8F0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 3px 15px rgba(45, 27, 18, 0.08);
+        }
+
+
+        .logo {
+
+            color: #2D1B12;
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+
+        .logo span {
+
+            color: #FF6B35;
+        }
+
+
+        .chef-icon {
+
+            margin-right: 5px;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 28px;
+
+            height: 100%;
+        }
+
+
+        .nav-links a {
+
+            color: #2D1B12;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            height: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+
+        .nav-links a:hover {
+
+            color: #FF6B35;
+        }
+
+
+        .nav-links a.active {
+
+            color: #FF6B35;
+        }
+
+
+        .nav-links a.active::after {
+
+            content: "";
+
+            position: absolute;
+
+            bottom: 10px;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 3px;
+
+            background: #FF6B35;
+
+            border-radius: 5px;
+        }
+
+
+        .nav-right {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 18px;
+        }
+
+
+        .nav-icon {
+
+            color: #2D1B12;
+
+            font-size: 24px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            position: relative;
+        }
+
+
+        .nav-icon:hover {
+
+            color: #FF6B35;
+        }
+
+
+        /* CART COUNT */
+
+        .cart-count {
+
+            position: absolute;
+
+            top: -8px;
+
+            right: -10px;
+
+            background: #FF6B35;
+
+            color: white;
+
+            width: 18px;
+
+            height: 18px;
+
+            border-radius: 50%;
+
+            font-size: 11px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: bold;
+        }
+
+
+        .login-btn {
+
+            border: none;
+
+            background: #FF6B35;
+
+            color: white;
+
+            padding: 11px 22px;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .login-btn:hover {
+
+            background: #E95725;
+
+            transform: translateY(-2px);
+        }
+
+
+
+        /* =========================================
+           BREADCRUMB
+        ========================================= */
+
+        .breadcrumb {
+
+            width: 90%;
+
+            max-width: 1400px;
+
+            margin: 25px auto 15px;
+
+            font-size: 15px;
+
+            color: #70594C;
+        }
+
+
+        .breadcrumb a {
+
+            color: #2D1B12;
+
+            text-decoration: none;
+
+            font-weight: 500;
+        }
+
+
+        .breadcrumb a:hover {
+
+            color: #FF6B35;
+        }
+
+
+        .breadcrumb span {
+
+            margin: 0 8px;
+
+            color: #A58D80;
+        }
+
+
+
+        /* =========================================
+           PRODUCT CONTAINER
+        ========================================= */
+
+        .product-container {
+
+            width: 90%;
+
+            max-width: 1400px;
+
+            margin: 0 auto 30px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            padding: 10px;
+
+            box-shadow:
+                0 8px 30px rgba(45, 27, 18, 0.07);
+        }
+
+
+        .product-main {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 35px;
+
+            padding: 25px;
+        }
+
+
+
+        /* =========================================
+           PRODUCT IMAGE
+        ========================================= */
+
+        .image-section {
+
+            position: relative;
+        }
+
+
+        .main-image-wrapper {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 560px;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            background: #2D1B12;
+        }
+
+
+        .main-image {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+
+        .best-seller {
+
+            position: absolute;
+
+            top: 20px;
+
+            left: 20px;
+
+            background: #FF6B35;
+
+            color: white;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            z-index: 2;
+        }
+
+
+        .thumbnail-container {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 12px;
+        }
+
+
+        .thumbnail {
+
+            width: 105px;
+
+            height: 75px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+            border: 2px solid transparent;
+
+            transition: 0.3s;
+        }
+
+
+        .thumbnail:hover,
+        .thumbnail.active {
+
+            border-color: #FF6B35;
+        }
+
+
+
+        /* =========================================
+           PRODUCT DETAILS
+        ========================================= */
+
+        .details-section {
+
+            padding: 5px 5px 0;
+        }
+
+
+        .details-section h1 {
+
+            font-size: 45px;
+
+            margin-bottom: 12px;
+
+            line-height: 1.1;
+        }
+
+
+        .rating {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .stars {
+
+            color: #FF6B35;
+
+            font-size: 21px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .rating-text {
+
+            font-size: 15px;
+
+            color: #5E4B40;
+        }
+
+
+        .description {
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            color: #5E4B40;
+
+            margin-bottom: 20px;
+
+            max-width: 650px;
+        }
+
+
+        .price-row {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding-bottom: 20px;
+
+            border-bottom: 1px solid #EEDDD0;
+        }
+
+
+        .price {
+
+            color: #FF6B35;
+
+            font-size: 32px;
+
+            font-weight: bold;
+        }
+
+
+        .veg {
+
+            color: #298C25;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           INGREDIENTS
+        ========================================= */
+
+        .ingredients-section {
+
+            padding: 22px 0;
+
+            border-bottom: 1px solid #EEDDD0;
+        }
+
+
+        .section-title {
+
+            font-size: 21px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .ingredients {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 10px;
+        }
+
+
+        .ingredient {
+
+            text-align: center;
+        }
+
+
+        .ingredient-icon {
+
+            width: 58px;
+
+            height: 58px;
+
+            margin: auto;
+
+            background: #FFF1E5;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 28px;
+        }
+
+
+        .ingredient p {
+
+            margin-top: 8px;
+
+            font-size: 13px;
+
+            color: #5E4B40;
+        }
+
+
+
+        /* =========================================
+           NUTRITION
+        ========================================= */
+
+        .nutrition-section {
+
+            padding: 22px 0;
+
+            border-bottom: 1px solid #EEDDD0;
+        }
+
+
+        .nutrition {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 10px;
+        }
+
+
+        .nutrition-box {
+
+            background: #FFF8F0;
+
+            border-radius: 10px;
+
+            padding: 14px 8px;
+
+            text-align: center;
+        }
+
+
+        .nutrition-box p {
+
+            font-size: 13px;
+
+            color: #70594C;
+
+            margin-bottom: 6px;
+        }
+
+
+        .nutrition-box strong {
+
+            font-size: 15px;
+        }
+
+
+
+        /* =========================================
+           CART ACTIONS
+        ========================================= */
+
+        .cart-actions {
+
+            display: flex;
+
+            gap: 15px;
+
+            align-items: center;
+
+            padding-top: 25px;
+        }
+
+
+        .quantity {
+
+            height: 55px;
+
+            min-width: 130px;
+
+            border: 1px solid #E7D6CA;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-around;
+
+            background: white;
+        }
+
+
+        .quantity button {
+
+            border: none;
+
+            background: transparent;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+            color: #2D1B12;
+        }
+
+
+        .quantity button:hover {
+
+            color: #FF6B35;
+        }
+
+
+        .quantity span {
+
+            font-weight: bold;
+
+            font-size: 17px;
+        }
+
+
+        .add-cart {
+
+            height: 55px;
+
+            flex: 1;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #FF6B35;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .add-cart:hover {
+
+            background: #E95725;
+
+            transform: translateY(-2px);
+        }
+
+
+        .wishlist {
+
+            height: 55px;
+
+            padding: 0 20px;
+
+            background: white;
+
+            border: 1px solid #FF6B35;
+
+            color: #FF6B35;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .wishlist:hover {
+
+            background: #FFF1E5;
+        }
+
+
+
+        /* =========================================
+           BENEFITS
+        ========================================= */
+
+        .benefits {
+
+            width: 90%;
+
+            max-width: 1400px;
+
+            margin: 0 auto 35px;
+
+            background: #FFF1E5;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .benefit {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+        }
+
+
+        .benefit-icon {
+
+            font-size: 30px;
+
+            color: #FF6B35;
+        }
+
+
+        .benefit h3 {
+
+            font-size: 16px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .benefit p {
+
+            font-size: 13px;
+
+            color: #70594C;
+        }
+
+
+
+        /* =========================================
+           RELATED PRODUCTS
+        ========================================= */
+
+        .related {
+
+            width: 90%;
+
+            max-width: 1400px;
+
+            margin: 0 auto 50px;
+        }
+
+
+        .related-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+
+        .related-heading h2 {
+
+            font-size: 28px;
+        }
+
+
+        .related-heading a {
+
+            color: #FF6B35;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .related-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .related-card {
+
+            background: white;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 5px 20px rgba(45, 27, 18, 0.07);
+
+            transition: 0.3s;
+        }
+
+
+        .related-card:hover {
+
+            transform: translateY(-5px);
+        }
+
+
+        .related-card img {
+
+            width: 100%;
+
+            height: 190px;
+
+            object-fit: cover;
+        }
+
+
+        .related-info {
+
+            padding: 15px;
+        }
+
+
+        .related-info h3 {
+
+            margin-bottom: 8px;
+
+            font-size: 18px;
+        }
+
+
+        .related-info p {
+
+            color: #FF6B35;
+
+            font-weight: bold;
+        }
+
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+
+            background: #2D1B12;
+
+            color: white;
+
+            padding: 35px 7% 20px;
+
+            margin-top: 30px;
+        }
+
+
+        .footer-content {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding-bottom: 22px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, 0.15);
+        }
+
+
+        .footer-logo {
+
+            font-size: 27px;
+
+            font-weight: bold;
+        }
+
+
+        .footer-logo span {
+
+            color: #FF6B35;
+        }
+
+
+        .footer-links {
+
+            display: flex;
+
+            gap: 22px;
+        }
+
+
+        .footer-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        .footer-links a:hover {
+
+            color: #FF6B35;
+        }
+
+
+        .copyright {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #CDBEB5;
+
+            font-size: 13px;
+        }
+
+
+
+        /* =========================================
+           TOAST
+        ========================================= */
+
+        .toast {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            background: #2D1B12;
+
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 8px;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transform: translateY(20px);
+
+            transition: 0.3s;
+
+            z-index: 2000;
+        }
+
+
+        .toast.show {
+
+            opacity: 1;
+
+            visibility: visible;
+
+            transform: translateY(0);
+        }
+
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .product-main {
+                grid-template-columns: 1fr;
+            }
+
+            .main-image-wrapper {
+                height: 500px;
+            }
+
+            .benefits {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .related-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 750px) {
+
+            .top-bar {
+                display: none;
+            }
+
+            .navbar {
+                height: auto;
+
+                padding: 15px 5%;
+
+                flex-wrap: wrap;
+
+                gap: 12px;
+            }
+
+            .nav-links {
+                order: 3;
+
+                width: 100%;
+
+                height: 40px;
+
+                overflow-x: auto;
+
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .nav-right {
+                margin-left: auto;
+            }
+
+            .product-main {
+                padding: 15px;
+            }
+
+            .details-section h1 {
+                font-size: 35px;
+            }
+
+            .main-image-wrapper {
+                height: 400px;
+            }
+
+            .ingredients {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .nutrition {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .cart-actions {
+                flex-wrap: wrap;
+            }
+
+            .add-cart {
+                min-width: 200px;
+            }
+
+            .wishlist {
+                flex: 1;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-icon {
+                font-size: 20px;
+            }
+
+            .login-btn {
+                padding: 9px 14px;
+            }
+
+            .breadcrumb {
+                font-size: 13px;
+            }
+
+            .main-image-wrapper {
+                height: 300px;
+            }
+
+            .thumbnail {
+                width: 70px;
+                height: 55px;
+            }
+
+            .ingredients {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .nutrition {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+
+                gap: 20px;
+
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         TOP BAR
+    ========================================== -->
+
+    <div class="top-bar">
+
+        <div class="top-item">
+            📍 <span>Indore</span>, Madhya Pradesh
+        </div>
+
+        <div class="top-item">
+            🍔 Good Food, Better Life
+        </div>
+
+        <div class="top-item">
+            🕐 10:00 AM - 11:00 PM
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <span class="chef-icon">👨‍🍳</span>
+
+            Fresh<span>Bite</span>
+
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                ⌂ Home
+            </a>
+
+            <a href="restraunts.html">
+                🍴 Restaurants
+            </a>
+
+            <a href="menu.html" class="active">
+                📋 Menu
+            </a>
+
+            <a href="checkout.html">
+                Checkout
+            </a>
+
+            <a href="aboutus.html">
+                About Us
+            </a>
+
+            <a href="contact.html">
+                Contact Us
+            </a>
+
+        </nav>
+
+
+        <div class="nav-right">
+
+            <span class="nav-icon" onclick="searchMessage()">
+                🔍
+            </span>
+
+
+            <a href="shoppingcart.html" class="nav-icon">
+
+                🛒
+
+                <span class="cart-count" id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <button class="login-btn" onclick="window.location.href='login.html'">
+
+                Login
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         BREADCRUMB
+    ========================================== -->
+
+    <div class="breadcrumb">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <span>›</span>
+
+        <a href="menu.html">
+            Menu
+        </a>
+
+        <span>›</span>
+
+        <span id="breadcrumbProduct"></span>
+
+    </div>
+
+
+
+    <!-- =========================================
+         PRODUCT
+    ========================================== -->
+
+    <main class="product-container">
+
+
+        <div class="product-main">
+
+
+            <!-- =================================
+                 LEFT IMAGE
+            ================================== -->
+
+            <div class="image-section">
+
+                <div class="main-image-wrapper">
+
+                    <div class="best-seller">
+                        🔥 Best Seller
+                    </div>
+
+
+                    <img id="productImage" class="main-image" src="" alt="Product">
+
+                </div>
+
+
+                <div class="thumbnail-container">
+
+                    <img class="thumbnail active"
+                        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80"
+                        onclick="changeImage(this.src)" alt="Pizza">
+
+
+                    <img class="thumbnail"
+                        src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80"
+                        onclick="changeImage(this.src)" alt="Pizza">
+
+
+                    <img class="thumbnail"
+                        src="images/r1.jpg"
+                        onclick="changeImage(this.src)" alt="Pizza">
+
+
+                    <img class="thumbnail"
+                        src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=500&q=80"
+                        onclick="changeImage(this.src)" alt="Pizza">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 RIGHT DETAILS
+            ================================== -->
+
+            <div class="details-section">
+
+
+                <h1 id="productName"></h1>
+
+                <div class="rating">
+
+                    <span class="stars">
+                        ★★★★★
+                    </span>
+
+                    <span class="rating-text">
+                        (4.6) · 245 Reviews
+                    </span>
+
+                </div>
+
+
+                <p id="productDescription"></p>
+
+
+                <div class="price-row">
+
+                    <div class="price" id="productPrice">
+
+
+                    </div>
+
+                    <div class="veg">
+
+                        🛡 Pure Veg
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- INGREDIENTS -->
+
+                <section class="ingredients-section">
+
+                    <h2 class="section-title">
+                        Ingredients
+                    </h2>
+
+
+                    <div class="ingredients">
+                        <div id="productIngredients"></div>
+                    </div>
+
+                </section>
+
+
+
+                <!-- NUTRITION -->
+
+                <section class="nutrition-section">
+
+                    <h2 class="section-title">
+
+                        Nutritional Information
+                        <small>
+                            (Per Serving)
+                        </small>
+
+                    </h2>
+
+
+                    <div class="nutrition">
+
+
+                        <div id="calories"></div>
+
+
+                        <div id="protein"></div>
+
+
+                        <div id="carbs"></div>
+
+
+                        <div id="fat"></div>
+
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- CART -->
+
+                <div class="cart-actions">
+
+
+                    <div class="quantity">
+
+                        <button onclick="decreaseQuantity()">
+
+                            −
+
+                        </button>
+
+
+                        <span id="quantity">
+                            1
+                        </span>
+
+
+                        <button onclick="increaseQuantity()">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+
+                    <button class="add-cart" onclick="addToCart()">
+
+                        🛒 Add to Cart
+
+                    </button>
+
+
+                    <button class="wishlist" onclick="addWishlist()">
+
+                        ♡ Wishlist
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =========================================
+         BENEFITS
+    ========================================== -->
+
+    <section class="benefits">
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                🚚
+            </div>
+
+            <div>
+
+                <h3>
+                    Free Delivery
+                </h3>
+
+                <p>
+                    On orders above ₹299
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                ⏱
+            </div>
+
+            <div>
+
+                <h3>
+                    30 Min Delivery
+                </h3>
+
+                <p>
+                    Lightning fast delivery
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                🛡
+            </div>
+
+            <div>
+
+                <h3>
+                    100% Fresh
+                </h3>
+
+                <p>
+                    Always fresh ingredients
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="benefit">
+
+            <div class="benefit-icon">
+                💳
+            </div>
+
+            <div>
+
+                <h3>
+                    Secure Payment
+                </h3>
+
+                <p>
+                    Safe & secure checkout
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         RELATED PRODUCTS
+    ========================================== -->
+
+    <section class="related">
+
+
+        <div class="related-heading">
+
+            <h2>
+                You May Also Like
+            </h2>
+
+            <a href="menu.html">
+                View All →
+            </a>
+
+        </div>
+
+
+        <div class="related-grid">
+
+
+            <div class="related-card">
+
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+                    alt="Pepperoni Pizza">
+
+                <div class="related-info">
+
+                    <h3>
+                        Cheese Pizza
+                    </h3>
+
+                    <p>
+                        ₹349
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="related-card">
+
+                <img src="images/r1.jpg">
+
+                <div class="related-info">
+
+                    <h3>
+                        Farmhouse Pizza
+                    </h3>
+
+                    <p>
+                        ₹379
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="related-card">
+
+                <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=80"
+                    alt="Pizza">
+
+                <div class="related-info">
+
+                    <h3>
+                        Veggie Delight
+                    </h3>
+
+                    <p>
+                        ₹329
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="related-card">
+
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80"
+                    alt="Healthy Bowl">
+
+                <div class="related-info">
+
+                    <h3>
+                        Fresh Salad Bowl
+                    </h3>
+
+                    <p>
+                        ₹249
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+
+        <div class="footer-content">
+
+
+            <div class="footer-logo">
+
+                👨‍🍳 Fresh<span>Bite</span>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="restraunts.html">
+                    Restaurants
+                </a>
+
+                <a href="menu.html">
+                    Menu
+                </a>
+
+                <a href="checkout.html">
+                    Checkout
+                </a>
+
+                <a href="aboutus.html">
+                    About Us
+                </a>
+
+                <a href="contact.html">
+                    Contact Us
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 FreshBite.
+            All Rights Reserved.
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =========================================
+         TOAST
+    ========================================== -->
+
+    <div class="toast" id="toast">
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* =========================================
+           PRODUCT DATA
+        ========================================== */
+        const product = JSON.parse(
+            localStorage.getItem("selectedProduct")
+        );
+
+        if (!product) {
+            alert("Please select a product first.");
+            window.location.href = "menu.html";
+        }
+
+        if (product) {
+
+            document.getElementById("breadcrumbProduct").textContent =
+                product.name;
+
+            document.getElementById("productName").textContent =
+                product.name;
+
+            document.getElementById("productPrice").textContent =
+                "₹" + product.price;
+
+            document.getElementById("productImage").src =
+                product.image;
+
+
+            console.log("Selected Product:", product);
+            console.log("Product Image:", product.image);
+
+            document.getElementById("productImage").alt =
+                product.name;
+
+            document.getElementById("productDescription").textContent =
+                product.description;
+
+            document.getElementById("productIngredients").textContent =
+                product.ingredients;
+
+            document.getElementById("calories").textContent =
+                product.calories;
+
+            document.getElementById("protein").textContent =
+                product.protein;
+
+            document.getElementById("carbs").textContent =
+                product.carbs;
+
+            document.getElementById("fat").textContent =
+                product.fat;
+        }
+
+
+        /* =========================================
+           CART COUNT
+        ========================================== */
+
+        function updateCartCount() {
+
+            const cart =
+                JSON.parse(
+                    localStorage.getItem("freshBiteCart")
+                ) || [];
+
+
+            const count = cart.reduce(
+                function (total, item) {
+
+                    return total +
+                        Number(item.quantity || 1);
+
+                },
+                0
+            );
+
+
+            document
+                .getElementById("cartCount")
+                .textContent = count;
+
+        }
+
+
+        updateCartCount();
+
+
+
+        /* =========================================
+           QUANTITY
+        ========================================== */
+
+        let quantity = 1;
+
+
+        function increaseQuantity() {
+
+            quantity++;
+
+            document
+                .getElementById("quantity")
+                .textContent = quantity;
+
+        }
+
+
+        function decreaseQuantity() {
+
+            if (quantity > 1) {
+
+                quantity--;
+
+                document
+                    .getElementById("quantity")
+                    .textContent = quantity;
+
+            }
+
+        }
+
+
+
+        /* =========================================
+           ADD TO CART
+        ========================================== */
+
+        function addToCart() {
+
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem("freshBiteCart")
+                ) || [];
+
+
+            const existingItem =
+                cart.find(
+                    function (item) {
+
+                        return item.id === product.id;
+
+                    }
+                );
+
+
+            if (existingItem) {
+
+                existingItem.quantity += quantity;
+
+            }
+
+            else {
+
+                cart.push({
+
+                    id: product.id,
+
+                    name: product.name,
+
+                    price: product.price,
+
+                    image: product.image,
+
+                    quantity: quantity
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "freshBiteCart",
+                JSON.stringify(cart)
+            );
+
+
+            updateCartCount();
+
+
+            showToast(
+                quantity +
+                " item added to cart! 🛒"
+            );
+
+
+            quantity = 1;
+
+            document
+                .getElementById("quantity")
+                .textContent = 1;
+
+        }
+
+
+
+        /* =========================================
+           WISHLIST
+        ========================================== */
+
+        function addWishlist() {
+
+            showToast(
+                "Added to wishlist! ❤️"
+            );
+
+        }
+
+
+
+        /* =========================================
+           CHANGE IMAGE
+        ========================================== */
+
+        function changeImage(image) {
+
+            document
+                .getElementById("ProductImage")
+                .src = image;
+
+
+            document
+                .querySelectorAll(".thumbnail")
+                .forEach(
+                    function (thumbnail) {
+
+                        thumbnail.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+            event.target.classList.add("active");
+
+        }
+
+
+
+        /* =========================================
+           SEARCH
+        ========================================== */
+
+        function searchMessage() {
+
+            showToast(
+                "Search feature coming soon! 🔍"
+            );
+
+        }
+
+
+
+        /* =========================================
+           TOAST
+        ========================================== */
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById("toast");
+
+
+            toast.textContent = message;
+
+
+            toast.classList.add("show");
+
+
+            setTimeout(
+                function () {
+
+                    toast.classList.remove("show");
+
+                },
+                2500
+            );
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

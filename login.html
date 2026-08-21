@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login / Register</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #fae8d4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            background: #ffffff;
+            border: 1px solid rgba(255, 107, 53, 0.25);
+            box-shadow: 0 15px 40px rgba(45, 27, 18, 0.30);
+            width: 450px;
+            max-width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* TABS */
+
+        .tabs {
+            display: flex;
+        }
+
+        .tab {
+            width: 50%;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #fff8f0;
+            color: #2d1b12;
+            font-size: 17px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .tab:hover {
+            background: #ffe9d5;
+        }
+
+        .tab.active {
+            background: #2d1b12;
+            color: #fff8f0;
+        }
+
+        /* FORM AREA */
+
+        .form-box {
+            padding: 45px 30px;
+        }
+
+        .form {
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form.active {
+            display: flex;
+        }
+
+        .form h2 {
+            text-align: center;
+            font-size: 27px;
+            color: #2d1b12;
+            margin-bottom: 15px;
+        }
+
+        /* INPUTS */
+
+        .form input {
+            padding: 13px;
+            width: 100%;
+            border: 2px solid #e5e5e5;
+            border-radius: 10px;
+            background: #fff8f0;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form input:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 5px rgba(255, 107, 0, 0.3);
+        }
+
+        /* BUTTON */
+
+        .btn {
+            padding: 15px;
+            background: #ff6b35;
+            color: #fff8f0;
+            border: none;
+            font-size: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #e85d04;
+            transform: translateY(-2px);
+        }
+
+        /* EXTRA TEXT */
+
+        .extra {
+            text-align: center;
+            font-size: 15px;
+            color: #2d1b12;
+        }
+
+        .extra a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .extra a:hover {
+            text-decoration: underline;
+        }
+
+        /* MESSAGE */
+
+        .message {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 100%;
+            }
+
+            .form-box {
+                padding: 35px 20px;
+            }
+
+            .form h2 {
+                font-size: 24px;
+            }
+
+            .tab {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <section class="container">
+
+        <!-- TABS -->
+
+        <div class="tabs">
+
+            <div class="tab active" onclick="showForm('login', this)">
+                Login
+            </div>
+
+            <div class="tab" onclick="showForm('register', this)">
+                Register
+            </div>
+
+        </div>
+
+
+        <div class="form-box">
+
+            <!-- LOGIN FORM -->
+
+            <form class="form active" id="login">
+
+                <h2>Welcome Back!!</h2>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <button class="btn" type="submit">
+                    Login
+                </button>
+
+                <p class="extra">
+                    Forgot password?
+                    <a href="#" onclick="forgotPassword(event)">
+                        Reset
+                    </a>
+                </p>
+
+                <p id="loginMessage" class="message"></p>
+
+            </form>
+
+
+            <!-- REGISTER FORM -->
+
+            <form class="form" id="register">
+
+                <h2>Create Account</h2>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    required
+                >
+
+                <button class="btn" type="submit">
+                    Register
+                </button>
+
+                <p class="extra">
+                    Already have an account?
+                    <a href="login.html" onclick="showFormFromLink(event)">
+                        Login
+                    </a>
+                </p>
+
+                <p id="registerMessage" class="message"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+ <script>
+
+    /* ===============================
+       SWITCH LOGIN / REGISTER
+    =============================== */
+
+    function showForm(id, clickedTab) {
+
+        document.querySelectorAll(".form").forEach(function (form) {
+            form.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab").forEach(function (tab) {
+            tab.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+
+        clickedTab.classList.add("active");
+    }
+
+
+    /* ===============================
+       LOGIN LINK FROM REGISTER
+    =============================== */
+
+    function showFormFromLink(event) {
+
+        event.preventDefault();
+
+        const loginTab =
+            document.querySelectorAll(".tab")[0];
+
+        showForm("login", loginTab);
+    }
+
+
+    /* LOGIN */
+
+document.getElementById("login").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+
+    const password = document.getElementById("loginPassword").value;
+
+    const message = document.getElementById("loginMessage");
+
+    const savedUser = JSON.parse(
+        localStorage.getItem("freshBiteUser")
+    );
+
+
+    if (!savedUser) {
+
+        message.textContent = "Please register first.";
+
+        message.className = "message error";
+
+        message.style.display = "block";
+
+        return;
+    }
+
+
+    if (
+        email !== savedUser.email ||
+        password !== savedUser.password
+    ) {
+
+        message.textContent = "Invalid email or password.";
+
+        message.className = "message error";
+
+        message.style.display = "block";
+
+        return;
+    }
+
+
+    localStorage.setItem(
+        "freshBiteLoggedIn",
+        "true"
+    );
+    localStorage.setItem(
+    "freshBiteCurrentUser",
+    JSON.stringify(savedUser)
+);
+
+
+    message.textContent = "Login successful!";
+
+    message.className = "message success";
+
+    message.style.display = "block";
+
+
+    setTimeout(function() {
+
+        window.location.href = "account.html";
+
+    }, 1000);
+
+});
+
+
+    /* ===============================
+       REGISTER
+    =============================== */
+
+    document.getElementById("register").addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("name").value.trim();
+
+            const email =
+                document.getElementById("registerEmail").value.trim();
+
+            const password =
+                document.getElementById("registerPassword").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+
+            const message =
+                document.getElementById("registerMessage");
+
+
+            /* CHECK EMPTY FIELDS */
+
+            if (
+                name === "" ||
+                email === "" ||
+                password === "" ||
+                confirmPassword === ""
+            ) {
+
+                message.textContent =
+                    "Please fill all fields.";
+
+                message.className =
+                    "message error";
+
+                message.style.display =
+                    "block";
+
+                return;
+            }
+
+
+            /* PASSWORD LENGTH */
+
+            if (password.length < 6) {
+
+                message.textContent =
+                    "Password must be at least 6 characters.";
+
+                message.className =
+                    "message error";
+
+                message.style.display =
+                    "block";
+
+                return;
+            }
+
+
+            /* PASSWORD MATCH */
+
+            if (password !== confirmPassword) {
+
+                message.textContent =
+                    "Passwords do not match.";
+
+                message.className =
+                    "message error";
+
+                message.style.display =
+                    "block";
+
+                return;
+            }
+
+
+            /* SAVE USER */
+
+            const user = {
+
+                name: name,
+                email: email,
+                password: password
+
+            };
+
+
+            localStorage.setItem(
+                "freshBiteUser",
+                JSON.stringify(user)
+            );
+
+
+            /* SUCCESS MESSAGE */
+
+            message.textContent =
+                "Registration successful!";
+
+            message.className =
+                "message success";
+
+            message.style.display =
+                "block";
+
+
+            /* CLEAR REGISTER FORM */
+
+            document
+                .getElementById("register")
+                .reset();
+
+
+            /* SHOW LOGIN AFTER 1 SECOND */
+
+            setTimeout(function () {
+
+                const loginTab =
+                    document.querySelectorAll(".tab")[0];
+
+                showForm("login", loginTab);
+
+            }, 1000);
+
+        }
+    );
+
+
+    /* ===============================
+       FORGOT PASSWORD
+    =============================== */
+
+    function forgotPassword(event) {
+
+        event.preventDefault();
+
+
+        const email =
+            document.getElementById("loginEmail").value.trim();
+
+
+        const message =
+            document.getElementById("loginMessage");
+
+
+        if (email === "") {
+
+            message.textContent =
+                "Please enter your email first.";
+
+            message.className =
+                "message error";
+
+        } else {
+
+            message.textContent =
+                "Password reset link has been sent to your email.";
+
+            message.className =
+                "message success";
+        }
+
+
+        message.style.display =
+            "block";
+    }
+
+</script>
+</body>
+
+</html>
+

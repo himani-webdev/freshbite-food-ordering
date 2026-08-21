@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshBite - Our Menu</title>
+
+    <style>
+        /* =========================
+           BASIC RESET
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FFF8F0;
+            color: #2D1B12;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            width: 100%;
+            height: 55px;
+
+            background: #28170f;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: white;
+
+            font-size: 30px;
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            font-size: 25px;
+        }
+
+
+        /* NAV LINKS */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 42px;
+
+            height: 100%;
+        }
+
+        .nav-links a {
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FF6B35;
+        }
+
+
+        /* ACTIVE MENU */
+
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 13px;
+
+            height: 3px;
+
+            background: #FF6B35;
+
+            border-radius: 5px;
+        }
+
+
+        /* RIGHT SIDE */
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+
+        .nav-icon {
+            color: white;
+            font-size: 28px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .nav-icon:hover {
+            color: #FF6B35;
+        }
+
+
+        /* LOGIN */
+
+        .login-btn {
+            border: none;
+
+            background: #FF6B35;
+            color: white;
+
+            padding: 11px 21px;
+
+            border-radius: 6px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #e95725;
+        }
+
+
+        /* =========================
+           MENU HERO
+        ========================== */
+
+        .menu-header {
+
+            min-height: 210px;
+
+            text-align: center;
+
+            padding: 25px 20px 15px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 10% 30%,
+                    rgba(255, 107, 53, 0.04),
+                    transparent 25%),
+                #FFF8F0;
+        }
+
+
+        /* decorative circles */
+
+        .menu-header::before {
+            content: "🍕";
+
+            position: absolute;
+
+            left: 20px;
+            top: 55px;
+
+            font-size: 42px;
+
+            opacity: 0.07;
+
+            transform: rotate(-15deg);
+        }
+
+        .menu-header::after {
+            content: "🍔";
+
+            position: absolute;
+
+            right: 25px;
+            top: 55px;
+
+            font-size: 45px;
+
+            opacity: 0.07;
+
+            transform: rotate(10deg);
+        }
+
+
+        .menu-header h1 {
+            font-size: 52px;
+
+            color: #2D1B12;
+
+            margin-bottom: 20px;
+
+            position: relative;
+        }
+
+
+        /* orange underline */
+
+        .menu-header h1::after {
+            content: "";
+
+            position: absolute;
+
+            width: 55px;
+            height: 4px;
+
+            background: #FF6B35;
+
+            left: 50%;
+            transform: translateX(-50%);
+
+            bottom: -10px;
+
+            border-radius: 10px;
+        }
+
+
+        .menu-header p {
+            color: #7A665A;
+
+            font-size: 16px;
+
+            margin-top: 25px;
+        }
+
+
+        /* =========================
+           CATEGORY AREA
+        ========================== */
+
+        .category-section {
+            padding: 0 7% 30px;
+
+            background: #FFF8F0;
+        }
+
+
+        .categories {
+            display: grid;
+
+            grid-template-columns:
+                repeat(7, 1fr);
+
+            gap: 20px;
+
+            max-width: 1210px;
+
+            margin: auto;
+        }
+
+
+        .category-btn {
+
+            height: 45px;
+
+            border: none;
+
+            background: #fff;
+
+            color: #2D1B12;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 4px 12px rgba(45, 27, 18, 0.08);
+
+            transition: 0.3s;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+        }
+
+
+        .category-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 6px 15px rgba(45, 27, 18, 0.12);
+        }
+
+
+        .category-btn.active {
+
+            background: #FF6B35;
+
+            color: white;
+
+            box-shadow:
+                0 5px 14px rgba(255, 107, 53, 0.3);
+        }
+
+
+        /* =========================
+           FOOD SECTION
+        ========================== */
+
+        .food-section {
+
+            padding: 0 7% 20px;
+
+            max-width: 1500px;
+
+            margin: auto;
+        }
+
+
+        /* =========================
+           FOOD GRID
+        ========================== */
+
+        .food-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+        }
+
+
+        /* =========================
+           FOOD CARD
+        ========================== */
+
+        .food-card {
+
+            background: #FFF;
+
+            border-radius: 7px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 3px 12px rgba(45, 27, 18, 0.08);
+
+            transition: 0.3s;
+
+            border: 1px solid rgba(45, 27, 18, 0.04);
+        }
+
+
+        .food-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 9px 22px rgba(45, 27, 18, 0.14);
+        }
+
+
+        /* FOOD IMAGE */
+
+        .food-image {
+
+            width: 100%;
+
+            height: 170px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        /* CARD CONTENT */
+
+        .food-content {
+
+            padding: 11px;
+        }
+
+
+        .food-content h3 {
+
+            font-size: 17px;
+
+            margin-bottom: 6px;
+
+            color: #2D1B12;
+        }
+
+
+        .food-description {
+
+            font-size: 13px;
+
+            line-height: 1.45;
+
+            color: #4F4139;
+
+            min-height: 38px;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           TAGS
+        ========================== */
+
+        .tags {
+
+            display: flex;
+
+            gap: 7px;
+
+            min-height: 25px;
+
+            margin-bottom: 8px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .tag {
+
+            padding: 4px 8px;
+
+            border-radius: 5px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            border: 1px solid;
+        }
+
+
+        /* VEG */
+
+        .tag.veg {
+
+            color: #3B8D3B;
+
+            background: #F4FAF0;
+
+            border-color: #A7CDA0;
+        }
+
+
+        /* NON VEG */
+
+        .tag.nonveg {
+
+            color: #D93D31;
+
+            background: #FFF5F3;
+
+            border-color: #EBA09A;
+        }
+
+
+        /* GLUTEN FREE */
+
+        .tag.gluten {
+
+            color: #E46C20;
+
+            background: #FFF8EF;
+
+            border-color: #E8B47F;
+        }
+
+
+        /* =========================
+           CARD BOTTOM
+        ========================== */
+
+        .card-bottom {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-top: 5px;
+        }
+
+
+        .price {
+
+            color: #FF6B35;
+
+            font-size: 21px;
+
+            font-weight: bold;
+        }
+
+
+        /* ADD CART */
+
+        .add-cart {
+
+            border: none;
+
+            background: #FF6B35;
+
+            color: white;
+
+            padding: 8px 15px;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
+            cursor: pointer;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .add-cart:hover {
+
+            background: #e95725;
+
+            transform: scale(1.03);
+        }
+
+        .add-cart.added {
+            background-color: #28a745 !important;
+            color: white !important;
+        }
+
+        .view-details {
+            border: 1px solid #FF6B35;
+            background-color: rgb(242, 98, 46);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .view-details:hover {
+            background: orangered;
+            color: white;
+        }
+
+
+        /* =========================
+           OFFER BANNER
+        ========================== */
+
+        .offer-banner {
+
+            min-height: 125px;
+
+            background:
+                linear-gradient(90deg,
+                    #FF6B35,
+                    #FF7900);
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 20px 9%;
+
+            margin-top: 0;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        /* left offer */
+
+        .offer-left h2 {
+
+            font-size: 39px;
+
+            margin-bottom: 2px;
+        }
+
+
+        .offer-left p {
+
+            color: #2D1B12;
+
+            font-weight: bold;
+
+            font-size: 17px;
+        }
+
+
+        /* center coupon */
+
+        .offer-center {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            font-size: 18px;
+        }
+
+
+        .coupon {
+
+            border: 2px dashed white;
+
+            padding: 10px 25px;
+
+            border-radius: 5px;
+
+            font-size: 22px;
+
+            font-weight: 600;
+        }
+
+
+        /* offer pizza */
+
+        .offer-food {
+
+            width: 180px;
+
+            height: 110px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 10px 20px rgba(45, 27, 18, 0.25);
+        }
+
+
+        /* =========================
+           CART POPUP
+        ========================== */
+
+        .cart-message {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            background: #2D1B12;
+
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 7px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.25);
+
+            opacity: 0;
+
+            transform: translateY(20px);
+
+            pointer-events: none;
+
+            transition: 0.3s;
+
+            z-index: 2000;
+        }
+
+
+        .cart-message.show {
+
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+           NO RESULT
+        ========================== */
+
+        .no-result {
+
+            display: none;
+
+            text-align: center;
+
+            padding: 40px;
+
+            color: #70594C;
+
+            font-size: 18px;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================== */
+
+        @media (max-width: 1100px) {
+
+            .nav-links {
+
+                gap: 20px;
+            }
+
+            .categories {
+
+                grid-template-columns:
+                    repeat(4, 1fr);
+            }
+
+            .food-grid {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+            .offer-food {
+
+                display: none;
+            }
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+
+                height: auto;
+
+                min-height: 70px;
+
+                padding: 12px 5%;
+
+                flex-wrap: wrap;
+
+                gap: 10px;
+            }
+
+
+            .logo {
+
+                font-size: 24px;
+            }
+
+
+            .nav-links {
+
+                order: 3;
+
+                width: 100%;
+
+                height: 40px;
+
+                justify-content: center;
+
+                gap: 18px;
+
+                overflow-x: auto;
+            }
+
+
+            .nav-links a {
+
+                font-size: 13px;
+
+                white-space: nowrap;
+            }
+
+
+            .nav-links a.active::after {
+
+                bottom: 0;
+            }
+
+
+            .nav-right {
+
+                gap: 12px;
+            }
+
+
+            .nav-icon {
+
+                font-size: 23px;
+            }
+
+
+            .login-btn {
+
+                padding: 8px 14px;
+
+                font-size: 13px;
+            }
+
+
+            .menu-header {
+
+                min-height: 190px;
+
+                padding-top: 25px;
+            }
+
+
+            .menu-header h1 {
+
+                font-size: 40px;
+            }
+
+
+            .categories {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 12px;
+            }
+
+
+            .food-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 12px;
+            }
+
+
+            .food-image {
+
+                height: 150px;
+            }
+
+
+            .offer-banner {
+
+                flex-direction: column;
+
+                text-align: center;
+
+                gap: 12px;
+
+                padding: 20px;
+            }
+
+
+            .offer-left h2 {
+
+                font-size: 32px;
+            }
+        }
+
+
+        /* =========================
+           SMALL MOBILE
+        ========================== */
+
+        @media (max-width: 500px) {
+
+            .food-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .food-image {
+
+                height: 200px;
+            }
+
+
+            .category-section,
+            .food-section {
+
+                padding-left: 5%;
+
+                padding-right: 5%;
+            }
+
+
+            .menu-header h1 {
+
+                font-size: 34px;
+            }
+
+
+            .menu-header p {
+
+                font-size: 14px;
+            }
+
+
+            .offer-center {
+
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            FreshBite
+            <span class="logo-icon">🍔</span>
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">⌂ Home</a>
+
+            <a href="restraunts.html">🍴Restaurants</a>
+
+            <a href="menu.html" class="active">Menu</a>
+
+            <a href="checkout.html">Checkout Page</a>
+
+            <a href="aboutus.html">About Us</a>
+
+            <a href="contact.html">Contact Us</a>
+
+        </nav>
+
+
+        <div class="nav-right">
+
+            <span class="nav-icon">
+                ⌕
+            </span>
+
+            <a href="shoppingcart.html">🛒</a>
+            <li> <a href="login.html"> <button class="login-btn">Login</button> </a></li>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MENU HEADER
+    ========================================== -->
+
+    <section class="menu-header">
+
+        <h1>Our Menu</h1>
+
+        <p>
+            Delicious food for every mood.
+            Explore our menu and choose your favorite!
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CATEGORY BUTTONS
+    ========================================== -->
+
+    <section class="category-section">
+
+        <div class="categories">
+
+            <button class="category-btn active" onclick="filterFood('all', this)">
+                All Items
+            </button>
+
+
+            <button class="category-btn" onclick="filterFood('pizza', this)">
+                🍕 Pizza
+            </button>
+
+
+            <button class="category-btn" onclick="filterFood('burger', this)">
+                🍔 Burger
+            </button>
+
+
+            <button class="category-btn" onclick="filterFood('pasta', this)">
+                🍝 Pasta
+            </button>
+
+
+            <button class="category-btn" onclick="filterFood('chinese', this)">
+                🥢 Chinese
+            </button>
+
+
+            <button class="category-btn" onclick="filterFood('drinks', this)">
+                🥤 Drinks
+            </button>
+
+
+            <button class="category-btn" onclick="filterFood('desserts', this)">
+                🍰 Desserts
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FOOD ITEMS
+    ========================================== -->
+
+    <section class="food-section">
+
+        <div class="food-grid" id="foodGrid">
+
+
+            <!-- =================================
+                 ITEM 1
+            ================================== -->
+
+            <div class="food-card" data-category="pizza">
+
+                <img class="food-image"
+                    src="images/r1.jpg"
+                    alt="Margherita Pizza">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Margherita Pizza
+                    </h3>
+
+                    <p class="food-description">
+                        Classic delight with 100% real
+                        mozzarella cheese and fresh basil.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag veg">
+                            Veg
+                        </span>
+
+                        <span class="tag gluten">
+                            Gluten Free
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹299
+                        </span>
+
+                        <button class="add-cart" onclick="addToCart('Margherita Pizza',this)">
+                            Add to Cart
+                        </button>
+
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Margherita Pizza"
+                            data-price="299" data-image="images/margherita-pizza.jpg"
+                            data-description="A delicious classic pizza topped with fresh tomato sauce, mozzarella cheese and basil."
+                            data-ingredients="Pizza Base, Tomato Sauce, Mozzarella Cheese, Basil, Olive Oil"
+                            data-calories="280 kcal" data-protein="12g" data-carbs="35g" data-fat="10g">
+
+                            View Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ITEM 2
+            ================================== -->
+
+            <div class="food-card" data-category="burger">
+
+                <img class="food-image"
+                    src="images/cheese-burger.jpg"
+                    alt="Cheese Burger">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Cheese Burger
+                    </h3>
+
+                    <p class="food-description">
+                        Grilled chicken patty with lettuce,
+                        tomato & special sauce.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag nonveg">
+                            Non-Veg
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹249
+                        </span>
+
+                        <button class="add-cart" onclick="addToCart('Cheese Burger',this)">
+                            Add to Cart
+                        </button>
+
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Cheese Burger"
+                            data-price="249" data-image="images/cheese-burger.jpg"
+                            data-description="Juicy burger with crispy lettuce, fresh tomato and melted cheese."
+                            data-ingredients="Burger Bun, Chicken Patty, Cheese, Lettuce, Tomato, Sauce"
+                            data-calories="420 kcal" data-protein="20g" data-carbs="40g" data-fat="18g">
+
+                            View Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ITEM 3
+            ================================== -->
+
+            <div class="food-card" data-category="pasta">
+
+                <img class="food-image"
+                    src="images/pasta.jpg"
+                    alt="Creamy Alfredo Pasta">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Creamy Alfredo Pasta
+                    </h3>
+
+                    <p class="food-description">
+                        Pasta in white sauce with mushrooms
+                        and parmesan cheese.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag veg">
+                            Veg
+                        </span>
+
+                        <span class="tag gluten">
+                            Gluten Free
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹279
+                        </span>
+
+                        <button class="add-cart" onclick="addToCart('Creamy Alfredo Pasta',this)">
+                            Add to Cart
+                        </button>
+
+                         <button class="view-details" onclick="viewProduct(this)"  data-name="Creamy Alfredo Pasta"
+                            data-price="329"
+                            data-image="images/creamy-alfredo-pasta.jpg"
+                            data-description="Creamy and delicious Alfredo pasta prepared with rich white sauce, cheese and fresh herbs."
+                            data-ingredients="Pasta, Alfredo Sauce, Cream, Parmesan Cheese, Garlic, Fresh Herbs"
+                            data-calories="390 kcal" data-protein="14g" data-carbs="45g" data-fat="16g">
+
+                            View Details
+
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ITEM 4
+            ================================== -->
+
+            <div class="food-card" data-category="chinese">
+
+                <img class="food-image"
+                    src="images/hakka.jpg"
+                    alt="Veg Hakka Noodles">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Veg Hakka Noodles
+                    </h3>
+
+                    <p class="food-description">
+                        Stir-fried noodles tossed with fresh
+                        veggies and sauces.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag veg">
+                            Veg
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹199
+                        </span>
+
+                        <button class="add-cart" onclick="addToCart('Veg Hakka Noodles',this)">
+                            Add to Cart
+                        </button>
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Veg Hakka Noodles" 
+                            data-price="199"
+                            data-image="images/veg-hakka-noodles.jpg"
+                            data-description="Delicious Veg Hakka Noodles tossed with fresh vegetables and flavorful sauces."
+                            data-ingredients="Hakka Noodles, Cabbage, Carrot, Capsicum, Spring Onion, Soy Sauce"
+                            data-calories="320 kcal" data-protein="9g" data-carbs="48g" data-fat="11g">
+
+                            View Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ITEM 5
+            ================================== -->
+
+            <div class="food-card" data-category="indian">
+
+                <img class="food-image"
+                    src="images/samosa.jpg"
+                    alt="Paneer Butter Samosa">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Paneer Butter Samosa
+                    </h3>
+
+                    <p class="food-description">
+                        Soft paneer cubes in rich, creamy
+                        and spiced tomato gravy.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag veg">
+                            Veg
+                        </span>
+
+                        <span class="tag gluten">
+                            Gluten Free
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹249
+                        </span>
+
+                        <button class="add-cart" onclick="addToCart('Paneer Butter Samosa',this)">
+                            Add to Cart
+                        </button>
+
+                        <button class="view-details"   onclick="viewProduct(this)" data-name="Paneer Butter Samosa" 
+                            data-price="249"
+                            data-image="images/paneer-butter-samosa.jpg"
+                            data-description="Creamy and delicious Paneer Butter Samosa made with soft paneer, rich tomato gravy and aromatic spices."
+                            data-ingredients="Paneer, Tomato, Butter, Cream, Onion, Ginger, Garlic, Spices"
+                            data-calories="320 kcal" data-protein="14g" data-carbs="18g" data-fat="22g">
+
+                            View Details
+
+                        </button>
+
+
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ITEM 6
+            ================================== -->
+
+            <div class="food-card" data-category="indian">
+
+                <img class="food-image"
+                    src="images/grilled.jpg"
+                    alt="Grilled Chicken">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Grilled Chicken
+                    </h3>
+
+                    <p class="food-description">
+                        Juicy grilled chicken with herbs
+                        and lemon butter.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag nonveg">
+                            Non-Veg
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹349
+                        </span>
+
+                        
+                        <button class="add-cart" onclick="addToCart('Grilled Chicken',this)">
+                            Add to Cart
+                        </button>
+
+                        <button  class="view-details" onclick="viewProduct(this)" data-name="Grilled Chicken" 
+                            data-price="349"
+                            data-image="images/grilled-chicken.jpg"
+                            data-description="Juicy and tender grilled chicken seasoned with fresh herbs and spices."
+                            data-ingredients="Chicken, Olive Oil, Garlic, Black Pepper, Herbs, Lemon"
+                            data-calories="320 kcal" data-protein="35g" data-carbs="8g" data-fat="16g">
+
+                            View Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ITEM 7
+            ================================== -->
+
+            <div class="food-card" data-category="desserts">
+
+                <img class="food-image"
+                    src="images/choco.jpg"
+                    alt="Chocolate Lava Cake">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Chocolate Lava Cake
+                    </h3>
+
+                    <p class="food-description">
+                        Warm chocolate cake with molten
+                        choco center.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag veg">
+                            Veg
+                        </span>
+
+                        <span class="tag gluten">
+                            Gluten Free
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹179
+                        </span>
+
+                        <button class="add-cart" onclick="addToCart('Chocolate Lava Cake',this)">
+                            Add to Cart
+                        </button>
+
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Chocolate Lava Cake"
+                             data-price="199"
+                            data-image="images/chocolate-lava-cake.jpg"
+                            data-description="Warm and delicious chocolate lava cake with a rich, gooey chocolate center."
+                            data-ingredients="Chocolate, Flour, Sugar, Butter, Eggs, Cocoa Powder"
+                            data-calories="350 kcal" data-protein="6g" data-carbs="45g" data-fat="18g">
+
+                            View Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 ITEM 8
+            ================================== -->
+
+            <div class="food-card" data-category="drinks">
+
+                <img class="food-image"
+                    src="images/lemonade.jpg"
+                    alt="Lemonade">
+
+
+                <div class="food-content">
+
+                    <h3>
+                        Lemonade
+                    </h3>
+
+                    <p class="food-description">
+                        Refreshing lemon drink
+                        perfect for summer.
+                    </p>
+
+
+                    <div class="tags">
+
+                        <span class="tag veg">
+                            Veg
+                        </span>
+
+                    </div>
+
+
+                    <div class="card-bottom">
+
+                        <span class="price">
+                            ₹99
+                        </span>
+
+                        <button class="add-cart" onclick="addToCart('Lemonade',this)">
+                            Add to Cart
+                        </button>
+
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Lemonade" 
+                            data-price="99"
+                            data-image="images/lemonade.jpg"
+                            data-description="Refreshing and chilled lemonade made with fresh lemon and a perfect touch of sweetness."
+                            data-ingredients="Fresh Lemon, Water, Sugar, Ice, Mint" data-calories="90 kcal"
+                            data-protein="0g" data-carbs="23g" data-fat="0g">
+
+                            View Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="no-result" id="noResult">
+
+            No food items found.
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         OFFER BANNER
+    ========================================== -->
+
+    <section class="offer-banner">
+
+
+        <div class="offer-left">
+
+            <h2>
+                20% OFF
+            </h2>
+
+            <p>
+                ON YOUR FIRST ORDER
+            </p>
+
+        </div>
+
+
+        <div class="offer-center">
+
+            <span>
+                Use Code:
+            </span>
+
+            <div class="coupon">
+                FRESH20
+            </div>
+
+        </div>
+
+
+        <img class="offer-food"
+            src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=500&q=80"
+            alt="Pizza Offer">
+
+    </section>
+
+
+
+    <!-- CART MESSAGE -->
+
+    <div class="cart-message" id="cartMessage">
+
+        Added to cart 🛒
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        /* =========================
+        FILTER FOOD
+        ========================== */
+
+        function filterFood(category, button) {
+
+            const cards =
+                document.querySelectorAll(".food-card");
+
+            const buttons =
+                document.querySelectorAll(".category-btn");
+
+            const noResult =
+                document.getElementById("noResult");
+
+
+            /* remove active */
+
+            buttons.forEach(function (btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+
+            /* active button */
+
+            button.classList.add("active");
+
+
+            let visibleItems = 0;
+
+
+            cards.forEach(function (card) {
+
+                const cardCategory =
+                    card.getAttribute("data-category");
+
+
+                if (
+                    category === "all" ||
+                    cardCategory === category
+                ) {
+
+                    card.style.display = "block";
+
+                    visibleItems++;
+
+                }
+
+                else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            if (visibleItems === 0) {
+
+                noResult.style.display = "block";
+
+            }
+
+            else {
+
+                noResult.style.display = "none";
+
+            }
+
+        }
+
+        // ===============================
+        // LOCAL STORAGE CART
+        // ===============================
+
+        let cart = JSON.parse(localStorage.getItem("freshBiteCart")) || [];
+
+        function addToCart(itemName, button) {
+
+            const card = button.closest(".food-card");
+
+            const priceText = card.querySelector(".price").textContent;
+            const price = Number(priceText.replace("₹", "").trim());
+
+            const image = card.querySelector(".food-image").getAttribute("src");
+
+            const existingItem = cart.find(function (item) {
+                return item.name === itemName;
+            });
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: itemName,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem(
+                "freshBiteCart",
+                JSON.stringify(cart)
+            );
+
+
+
+            // GREEN TICK
+            button.innerHTML = "✓ Added";
+            button.style.backgroundColor = "#28a745";
+            button.style.color = "white";
+
+            // ALERT
+            setTimeout(function () {
+                alert(itemName + " added to cart! 🛒");
+            }, 100);
+
+            // NORMAL
+            setTimeout(function () {
+                button.innerHTML = "Add to Cart";
+                button.style.backgroundColor = "";
+                button.style.color = "";
+            }, 1700);
+        }
+
+        function viewProduct(button) {
+
+            const product = {
+                name: button.dataset.name,
+                price: button.dataset.price,
+                image: button.dataset.image,
+                description: button.dataset.description,
+                ingredients: button.dataset.ingredients,
+                calories: button.dataset.calories,
+                protein: button.dataset.protein,
+                carbs: button.dataset.carbs,
+                fat: button.dataset.fat
+            };
+
+            localStorage.setItem(
+                "selectedProduct",
+                JSON.stringify(product)
+            );
+
+            window.location.href = "product-detail.html";
+        }
+
+
+        /* =========================
+        LOGIN BUTTON
+        ========================== */
+
+        const loginButton = document.querySelector(".login-btn");
+
+        if (loginButton) {
+            loginButton.addEventListener("click", function () {
+                alert("Login page coming soon!");
+            });
+        }
+
+    </script>
+
+
+</body>
+
+</html>

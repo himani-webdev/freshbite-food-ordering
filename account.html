@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshBite - My Account</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --orange: #FF6B35;
+            --cream: #FFF8F0;
+            --light-cream: #FFF1E8;
+            --brown: #2D1B12;
+            --text: #49372F;
+            --green: #4E8B57;
+            --border: #F0D9CC;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--cream);
+            color: var(--text);
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 70px;
+            background: var(--brown);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(45, 27, 18, 0.15);
+        }
+
+        .logo {
+            color: white;
+            font-size: 29px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        .chef {
+            font-size: 25px;
+            margin-right: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 24px 0 21px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--orange);
+        }
+
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 10px;
+            height: 3px;
+            background: var(--orange);
+            border-radius: 10px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search {
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .cart {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -11px;
+            right: -12px;
+            width: 18px;
+            height: 18px;
+            background: var(--orange);
+            color: white;
+            font-size: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-btn {
+            border: none;
+            background: var(--orange);
+            color: white;
+            padding: 11px 21px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* ================= PAGE ================= */
+
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 45px 25px 60px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: var(--brown);
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #806E64;
+            margin-bottom: 35px;
+        }
+
+        .account-layout {
+            display: grid;
+            grid-template-columns: 275px 1fr;
+            gap: 25px;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 8px 25px rgba(45, 27, 18, 0.06);
+        }
+
+        .profile-mini {
+            text-align: center;
+            padding: 10px 5px 22px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .avatar {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: var(--light-cream);
+            border: 3px solid #FFD1BD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+
+        .profile-mini h3 {
+            color: var(--brown);
+            margin-bottom: 5px;
+        }
+
+        .profile-mini p {
+            font-size: 13px;
+            color: #8A756A;
+        }
+
+        .side-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 13px 14px;
+            border-radius: 9px;
+            color: var(--text);
+            font-size: 15px;
+            cursor: pointer;
+            margin-bottom: 5px;
+            transition: 0.25s;
+        }
+
+        .side-btn:hover {
+            background: var(--light-cream);
+        }
+
+        .side-btn.active {
+            background: var(--orange);
+            color: white;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            color: #D94B31;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .content {
+            min-width: 0;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(45, 27, 18, 0.06);
+        }
+
+        .card-title {
+            color: var(--brown);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Profile */
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 22px;
+        }
+
+        .large-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: var(--light-cream);
+            border: 3px solid #FFD1BD;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+        }
+
+        .profile-header h2 {
+            color: var(--brown);
+            margin-bottom: 6px;
+        }
+
+        .profile-header p {
+            color: #88756B;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--brown);
+        }
+
+        .form-group input {
+            padding: 12px 13px;
+            border: 1px solid #E4CFC4;
+            border-radius: 8px;
+            outline: none;
+            color: var(--text);
+            background: #FFFCFA;
+        }
+
+        .form-group input:focus {
+            border-color: var(--orange);
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Order history */
+
+        .order {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .order-id {
+            font-weight: bold;
+            color: var(--brown);
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .delivered {
+            background: #E9F6EB;
+            color: var(--green);
+        }
+
+        .processing {
+            background: #FFF0E7;
+            color: var(--orange);
+        }
+
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            color: #75635A;
+            font-size: 14px;
+        }
+
+        .order-price {
+            font-weight: bold;
+            color: var(--orange);
+        }
+
+        .view-order {
+            margin-top: 13px;
+            border: 1px solid var(--orange);
+            background: white;
+            color: var(--orange);
+            padding: 8px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* Addresses */
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .address-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            position: relative;
+        }
+
+        .address-card h3 {
+            color: var(--brown);
+            margin-bottom: 9px;
+        }
+
+        .address-card p {
+            color: #75635A;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .address-tag {
+            display: inline-block;
+            margin-bottom: 10px;
+            background: var(--light-cream);
+            color: var(--orange);
+            padding: 4px 9px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .address-actions {
+            margin-top: 13px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .address-actions button {
+            border: none;
+            background: #FFF1E8;
+            color: var(--orange);
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Wishlist */
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .food-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .food-image {
+            height: 145px;
+            background: linear-gradient(135deg, #FFE4D4, #FFF7F0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+        }
+
+        .food-details {
+            padding: 15px;
+        }
+
+        .food-details h3 {
+            color: var(--brown);
+            margin-bottom: 5px;
+        }
+
+        .food-details p {
+            font-size: 13px;
+            color: #806E64;
+            margin-bottom: 10px;
+        }
+
+        .food-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            color: var(--orange);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .remove-btn {
+            border: none;
+            background: #FFF0E9;
+            color: #D94B31;
+            padding: 7px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* Toast */
+
+        .toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: var(--brown);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 8px;
+            display: none;
+            z-index: 2000;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+        }
+
+        .toast.show {
+            display: block;
+            animation: toastIn .25s ease;
+        }
+
+        @keyframes toastIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                gap: 17px;
+            }
+
+            .navbar {
+                padding: 0 3%;
+            }
+
+            .account-layout {
+                grid-template-columns: 220px 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .navbar {
+                height: auto;
+                padding: 15px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                overflow-x: auto;
+            }
+
+            .nav-links a {
+                padding: 8px 0;
+                white-space: nowrap;
+            }
+
+            .nav-links a.active::after {
+                bottom: 0;
+            }
+
+            .account-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .profile-mini {
+                width: 100%;
+            }
+
+            .side-btn {
+                width: auto;
+                flex: 1;
+                min-width: 120px;
+            }
+
+            .form-grid,
+            .address-grid,
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .page {
+                padding: 30px 15px;
+            }
+
+            .page-title {
+                font-size: 30px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .search {
+                display: none;
+            }
+
+            .nav-right {
+                gap: 10px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .order-top,
+            .order-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="chef">👨‍🍳</span>
+            Fresh<span>Bite</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">⌂ Home</a>
+            <a href="restraunts.html">Restaurants</a>
+            <a href="menu.html">Menu</a>
+            <a href="checkout.html">Checkout Page</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <div class="nav-right">
+            <span class="search" onclick="showToast('Search clicked')">⌕</span>
+
+            <a href="shoppingcart.html" class="cart">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+
+            <button class="login-btn" onclick="showToast('You are already logged in!')">
+                Account
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="page">
+
+        <h1 class="page-title">My Account</h1>
+
+        <p class="page-subtitle">
+            Manage your profile, orders, addresses and wishlist
+        </p>
+
+        <div class="account-layout">
+
+            <!-- ================= SIDEBAR ================= -->
+
+            <aside class="sidebar">
+
+                <div class="profile-mini">
+
+                    <div class="avatar">👩</div>
+                    <h3 id="accountName">Himani</h3>
+                    <p id="accountEmail">himani@example.com</p>
+
+                </div>
+
+                <button class="side-btn active" data-section="profile">
+                    👤 &nbsp; Profile
+                </button>
+
+                <button class="side-btn" data-section="orders">
+                    📦 &nbsp; Order History
+                </button>
+
+                <button class="side-btn" data-section="addresses">
+                    📍 &nbsp; Saved Addresses
+                </button>
+
+                <button class="side-btn" data-section="wishlist">
+                    ❤️ &nbsp; Wishlist
+                </button>
+
+                <button class="side-btn logout-btn" onclick="logout()">
+                    🚪 &nbsp; Logout
+                </button>
+
+            </aside>
+
+
+            <!-- ================= CONTENT ================= -->
+
+            <section class="content">
+
+                <!-- PROFILE -->
+
+                <div class="section active" id="profile">
+
+                    <div class="card">
+
+                        <h2 class="card-title">Profile</h2>
+
+                        <div class="profile-header">
+
+                            <div class="large-avatar">👩</div>
+
+                            <div>
+                                <h2>Welcome, Himani!</h2>
+                                <p>Keep your personal information up to date.</p>
+                            </div>
+
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label>First Name</label>
+                                    <input type="text" value="Himani">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Last Name</label>
+                                    <input type="text" value="Panwar">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" value="himani@example.com">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Phone</label>
+                                    <input type="tel" value="+91 98765 43210">
+                                </div>
+
+                                <div class="form-group full">
+                                    <label>Date of Birth</label>
+                                    <input type="date" value="2000-01-15">
+                                </div>
+
+                            </div>
+
+                            <button class="save-btn" type="submit">
+                                Save Changes
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER HISTORY -->
+
+                <div class="section" id="orders">
+
+                    <div class="card">
+
+                        <h2 class="card-title">Order History</h2>
+
+                        <div class="order">
+
+                            <div class="order-top">
+                                <span class="order-id">Order #FB1025</span>
+                                <span class="status delivered">Delivered</span>
+                            </div>
+
+                            <div class="order-info">
+                                <span>Margherita Pizza, Garlic Bread</span>
+                                <span>15 Aug 2026</span>
+                                <span class="order-price">₹498</span>
+                            </div>
+
+                            <button class="view-order" onclick="showToast('Opening Order #FB1025')">
+                                View Order
+                            </button>
+
+                        </div>
+
+
+                        <div class="order">
+
+                            <div class="order-top">
+                                <span class="order-id">Order #FB1018</span>
+                                <span class="status delivered">Delivered</span>
+                            </div>
+
+                            <div class="order-info">
+                                <span>Paneer Butter Masala, Naan</span>
+                                <span>08 Aug 2026</span>
+                                <span class="order-price">₹429</span>
+                            </div>
+
+                            <button class="view-order" onclick="showToast('Opening Order #FB1018')">
+                                View Order
+                            </button>
+
+                        </div>
+
+
+                        <div class="order">
+
+                            <div class="order-top">
+                                <span class="order-id">Order #FB1031</span>
+                                <span class="status processing">Preparing</span>
+                            </div>
+
+                            <div class="order-info">
+                                <span>Chicken Burger, French Fries</span>
+                                <span>15 Aug 2026</span>
+                                <span class="order-price">₹399</span>
+                            </div>
+
+                            <button class="view-order" onclick="showToast('Your order is being prepared!')">
+                                Track Order
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SAVED ADDRESSES -->
+
+                <div class="section" id="addresses">
+
+                    <div class="card">
+
+                        <h2 class="card-title">Saved Addresses</h2>
+
+                        <div class="address-grid">
+
+                            <div class="address-card">
+
+                                <span class="address-tag">DEFAULT</span>
+
+                                <h3>🏠 Home</h3>
+
+                                <p>
+                                    Himani Panwar<br>
+                                    24 Green Park Road<br>
+                                    Dehradun, Uttarakhand - 248001<br>
+                                    Phone: +91 98765 43210
+                                </p>
+
+                                <div class="address-actions">
+
+                                    <button onclick="alert('EDIT BUTTON WORKING')">Edit</button>
+
+                                    <button onclick="showToast('Address removed')">Delete</button>
+                                </div>
+
+                            </div>
+
+
+                            <div class="address-card">
+
+                                <span class="address-tag">WORK</span>
+
+                                <h3>🏢 Office</h3>
+
+                                <p>
+                                    Himani Panwar<br>
+                                    Tech Park, Rajpur Road<br>
+                                    Dehradun, Uttarakhand - 248001<br>
+                                    Phone: +91 98765 43210
+                                </p>
+
+                                <div class="address-actions">
+                                   <button onclick="editAddress(1)">Edit</button>
+                                    <button onclick="showToast('Address removed')">Delete</button>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button class="save-btn" onclick="showToast('Add new address form opened')">
+                            + Add New Address
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WISHLIST -->
+
+                <div class="section" id="wishlist">
+
+                    <div class="card">
+
+                        <h2 class="card-title">My Wishlist</h2>
+
+                        <div class="wishlist-grid">
+
+                            <div class="food-card">
+
+                                <div class="food-image">🍕</div>
+
+                                <div class="food-details">
+
+                                    <h3>Margherita Pizza</h3>
+
+                                    <p>Fresh mozzarella, basil and tomato sauce.</p>
+
+                                    <div class="food-bottom">
+
+                                        <span class="price">₹299</span>
+
+                                        <button class="remove-btn" onclick="removeWishlist(this)">
+                                            ♥ Remove
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="food-card">
+
+                                <div class="food-image">🍔</div>
+
+                                <div class="food-details">
+
+                                    <h3>Chicken Burger</h3>
+
+                                    <p>Grilled chicken patty with fresh vegetables.</p>
+
+                                    <div class="food-bottom">
+
+                                        <span class="price">₹249</span>
+
+                                        <button class="remove-btn" onclick="removeWishlist(this)">
+                                            ♥ Remove
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="food-card">
+
+                                <div class="food-image">🍝</div>
+
+                                <div class="food-details">
+
+                                    <h3>Creamy Alfredo Pasta</h3>
+
+                                    <p>Creamy white sauce pasta with mushrooms.</p>
+
+                                    <div class="food-bottom">
+
+                                        <span class="price">₹279</span>
+
+                                        <button class="remove-btn" onclick="removeWishlist(this)">
+                                            ♥ Remove
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="food-card">
+
+                                <div class="food-image">🍰</div>
+
+                                <div class="food-details">
+
+                                    <h3>Chocolate Lava Cake</h3>
+
+                                    <p>Warm chocolate cake with molten center.</p>
+
+                                    <div class="food-bottom">
+
+                                        <span class="price">₹179</span>
+
+                                        <button class="remove-btn" onclick="removeWishlist(this)">
+                                            ♥ Remove
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <div class="toast" id="toast"></div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const loggedIn = localStorage.getItem("freshBiteLoggedIn");
+
+        if (loggedIn !== "true") {
+            alert("Please login first!");
+            window.location.href = "login.html";
+        }
+
+
+        // ================= CART COUNT =================
+
+        function updateCartCount() {
+
+            const cart =
+                JSON.parse(
+                    localStorage.getItem("freshBiteCart")
+                ) || [];
+
+            const count = cart.reduce(function (total, item) {
+
+                return total + Number(item.quantity || 1);
+
+            }, 0);
+
+            document.getElementById("cartCount").textContent = count;
+        }
+
+        updateCartCount();
+
+        // ================= CURRENT USER =================
+
+        const currentUser = JSON.parse(
+            localStorage.getItem("freshBiteCurrentUser")
+        );
+
+        if (currentUser) {
+            document.getElementById("accountName").textContent = currentUser.name;
+            document.getElementById("accountEmail").textContent = currentUser.email;
+        }
+
+        // Sidebar section switching
+        const sideButtons = document.querySelectorAll(".side-btn[data-section]");
+        const sections = document.querySelectorAll(".section");
+
+        sideButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const target = this.getAttribute("data-section");
+
+                sideButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                sections.forEach(section => {
+                    section.classList.remove("active");
+                });
+
+                document.getElementById(target).classList.add("active");
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            });
+
+        });
+
+
+        // Profile form
+        document.getElementById("profileForm").addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            showToast("Profile updated successfully!");
+
+        });
+
+
+        // Wishlist remove
+        function removeWishlist(button) {
+
+            const card = button.closest(".food-card");
+
+            card.style.transition = "0.3s";
+            card.style.opacity = "0";
+            card.style.transform = "scale(0.95)";
+
+            setTimeout(() => {
+                card.remove();
+                showToast("Item removed from wishlist");
+            }, 300);
+
+        }
+
+
+        function logout() {
+
+            const confirmLogout =
+                confirm("Are you sure you want to logout?");
+
+            if (confirmLogout) {
+
+                localStorage.removeItem("freshBiteLoggedIn");
+                localStorage.removeItem("freshBiteCurrentUser");
+
+                showToast("Logged out successfully!");
+
+                setTimeout(function () {
+                    window.location.href = "login.html";
+                }, 1000);
+            }
+        }
+
+
+        // ================= EDIT ADDRESS =================
+
+        function editAddress(index) {
+
+            const addressCards = document.querySelectorAll(".address-card");
+
+            const card = addressCards[index];
+
+            if (!card) {
+                showToast("Address not found!");
+                return;
+            }
+
+            const nameElement = card.querySelector(".address-details p");
+
+            const currentText = nameElement.innerText;
+
+            const newName = prompt("Enter name:", currentText.split("\n")[0]);
+
+            if (newName === null) {
+                return;
+            }
+
+            const newAddress = prompt(
+                "Enter new address:",
+                currentText
+            );
+
+            if (newAddress === null) {
+                return;
+            }
+
+            nameElement.innerHTML =
+                newName + "<br>" + newAddress;
+
+            showToast("Address updated successfully! ✅");
+        }
+
+
+
+
+        // Toast
+        function showToast(message) {
+
+            const toast = document.getElementById("toast");
+
+            toast.textContent = message;
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

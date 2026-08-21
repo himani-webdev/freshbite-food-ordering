@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restraunts</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+         .head {
+           position: relative;
+        }
+        .background-img {
+            width: 50%;
+            height: 1000px;
+
+        }
+       /* =========================
+           NAVBAR
+        ========================== */
+
+        .navbar {
+            width: 100%;
+            height: 55px;
+
+            background: #271810;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            color: white;
+
+            font-size: 30px;
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            font-size: 25px;
+        }
+
+
+        /* NAV LINKS */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            margin-right: 150px;
+             gap: 40px;
+             height: 100%;
+        }
+
+        .nav-links a {
+            height: 100%;
+
+            display: flex;
+          align-items: center;
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 19px;
+          
+            position: relative;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FF6B35;
+        }
+
+
+        /* ACTIVE MENU */
+
+        .nav-links a.active {
+            color: white;
+        }
+
+        .nav-links a.active::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+            bottom: 13px;
+
+            height: 3px;
+
+            background: #FF6B35;
+
+            border-radius: 5px;
+        }
+
+
+        
+        /* LOGIN */
+
+        .login-btn {
+            border: none;
+
+            background: #FF6B35;
+            color: white;
+
+            padding: 11px 21px;
+
+            border-radius: 6px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #e95725;
+        }
+       .main {
+            margin-top: -960px;
+            position: relative;
+        }
+
+        .main h1 {
+
+            margin-left: 130px;
+            font-size: 46px;
+            margin-bottom: 10px;
+            color: rgb(85, 13, 13);
+            font-weight: bold;
+        }
+
+        .main h3 {
+            margin-left: 135px;
+            color: rgba(49, 10, 10, 0.842);
+        }
+
+        .search-box {
+            display: flex;
+            margin-top: 20px;
+            margin-left: 130px;
+            gap: 10px;
+        }
+
+        .search-box input {
+            padding: 12px;
+            width: 360px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .search-box button {
+            background: #ff4d2d;
+            color: #fff;
+            font-size: 15px;
+            height: 40px;
+            font-weight: bold;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .body {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            padding: 30px;
+
+
+        }
+
+        /* Filters */
+        .filters {
+            width: 200px;
+            flex-shrink: 0;
+            background: #fff;
+            padding: 20px;
+
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .filters span {
+            margin-left: 40px;
+
+        }
+
+        .filters h3 {
+            display: flex;
+            justify-content: space-between;
+            font-size: 22px;
+            margin-left: 10px;
+            margin-bottom: 15px;
+        }
+
+        .filter-section {
+            margin-bottom: 20px;
+        }
+
+        .filter-section h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #3d3c3c;
+        }
+
+        .filter-option {
+            display: flex;
+
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 19px;
+        }
+
+        .filter-option input {
+            accent-color: #ff4d2d;
+        }
+
+        /* Restaurant Grid */
+        .content {
+            flex: 1;
+        }
+
+        .top-bar {
+            display: flex;
+            gap: 460px;
+            color: rgb(80, 23, 23);
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            margin: 0;
+            grid-template-columns: repeat(4, 1fr);
+            column-gap: 14px;
+            row-gap: 20px;
+
+        }
+
+        .card {
+            width: 100%;
+            background: #fff;
+            margin-left: 10px;
+            margin-bottom: 0;
+            border-radius: 13px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .card img {
+            object-fit: cover;
+            height: 150px;
+            width: 100%;
+            display: block;
+
+
+
+        }
+        .card-body {
+            padding: 12px;
+        }
+
+        .rating {
+            background: #120e0d82;
+            color: #fff;
+            width: 18%;
+            border-radius: 4px;
+            top: -25px;
+            font-size: 13px;
+            padding: 3px 6px;
+            position: relative;
+
+        }
+
+        .card-body h4 {
+            font-size: 18px;
+            margin-top: -20px;
+            margin-bottom: 5px;
+        }
+
+        .card-body p {
+            font-size: 17px;
+            color: #3f3d3d;
+            margin-bottom: 2px;
+        }
+
+        .card-body .btn {
+            background: #ff4d2d;
+            color: #fff;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        @media(max-width:1100px) {
+            .nav ul {
+                margin-left: 250px;
+                gap: 20px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                column-gap: 14px;
+                row-gap: 20px;
+            }
+
+            .top-bar {
+                gap: 50px;
+            }
+        }
+
+        @media(max-width:700px) {
+            .nav {
+                height: auto;
+                min-height: 60px;
+                position: relative;
+                padding-bottom: 15px;
+            }
+
+            .nav h1 {
+                margin-left: 15px;
+            }
+
+            .nav ul {
+                margin: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+                font-size: 15px;
+            }
+
+            .background-img {
+                width: 100%;
+                height: 600px;
+            }
+
+            .main {
+                margin-top: -560px;
+            }
+
+            .main h1 {
+                margin-left: 25px;
+                font-size: 32px;
+            }
+
+            .main h3 {
+                margin-left: 25px;
+                font-size: 15px;
+            }
+
+            .search-box {
+                margin-left: 25px;
+                margin-right: 25px;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .body {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .top-bar {
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                row-gap: 20px;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section class="head">
+        
+           <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+           FreshBite
+            <span class="logo-icon">🍔</span>
+        </div>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">⌂ Home</a>
+
+            <a href="restraunts.html" class="active">🍴Restraunts</a>
+
+            <a href="menu.html">Menu</a>
+
+            <a href="checkout.html">Checkout Page</a>
+
+            <a href="aboutus.html">About Us</a>
+
+            <a href="contact.html">Contact Us</a>
+
+            <a href="shoppingcart.html">🛒</a>
+            
+            </nav>
+</header>
+
+
+
+        <div class="background-img">
+            <img src="images/background.png">
+        </div>
+
+        
+
+        <div class="main">
+            <h1> Discover Great Food Near You!! </h1>
+            <h3>Explore the best restraunts, cafes and eateries in your city.<br>
+                Good food brings people together! 🧡</h3>
+
+
+            <div class="search-box">
+
+                <input type="text" placeholder="  ⌕ Search restaurants, cuisine, location..">
+                <button>Search</button>
+
+            </div>
+        </div>
+
+        <section class="body">
+            <!-- Filter-->
+            <div class="filters">
+                <h3>Filters<span id="clearAllBtn" style="color: #ff4d2d; font-size: 17px;
+                cursor: pointer;">Clear All</span></h3>
+
+                <div class="filter-section">
+                    <h4>Cuisine</h4>
+                    <div class="filter-option"><input type="checkbox" checked>Italian</div>
+                    <div class="filter-option"><input type="checkbox">Indian</div>
+                    <div class="filter-option"><input type="checkbox">Chinese</div>
+                    <div class="filter-option"><input type="checkbox">Continental</div>
+                    <div class="filter-option"><input type="checkbox">Mexican</div>
+                    <div class="filter-option"><input type="checkbox">Fast Food</div>
+                    <div class="filter-option"><input type="checkbox">Desserts</div>
+                </div>
+
+
+                <div class="filter-section">
+                    <h4>Rating</h4>
+                    <div class="filter-option"><input type="checkbox" checked>⭐⭐⭐⭐⭐4.5 &above</div>
+                    <div class="filter-option"><input type="checkbox">⭐⭐⭐⭐4.0 &above</div>
+                    <div class="filter-option"><input type="checkbox">⭐⭐⭐3.5 &above</div>
+                    <div class="filter-option"><input type="checkbox">⭐⭐⭐3.0 &above</div>
+                </div>
+
+
+                <div class="filter-section">
+                    <h4>Prize Range</h4>
+                    <div class="filter-option"><input type="checkbox" checked>Under ₹300</div>
+                    <div class="filter-option"><input type="checkbox" checked> ₹300-₹600</div>
+                    <div class="filter-option"><input type="checkbox">₹600-₹1000 </div>
+                    <div class="filter-option"><input type="checkbox">Above ₹1000</div>
+                </div>
+
+            </div>
+
+
+            <!-- Restaurants Card -->
+            <section class="content">
+                <div class="top-bar">
+                    <span>Showing 24 restaurants</span>
+                    <span>Sort by: Highest Rated ▼</span>
+                </div>
+
+                <div class="grid">
+                    <div class="card" data-category="Italian">
+                        <img src="images/r1.jpg">
+                        <div class="rating">⭐4.8</div>
+                        <div class="card-body">
+                            <h4>• La Piazza Bistro</h4>
+                            <p>• Italian • Pizza • Pasta</p>
+                            <p>•20-30 min</p>
+                            <p>• Authentic Italian flavors <br>with wood-fired pizzas</p>
+                            <button class="btn">Add to Cart →</button>
+
+                        </div>
+                    </div>
+
+                    <div class="card" data-category="Indian">
+                        <img src="images/r8.jpg">
+                        <div class="rating">⭐4.6</div>
+                        <div class="card-body">
+                            <h4>• Spice Junction</h4>
+                            <p>• Indian • North Indian</p>
+                            <p>•25-30 min</p>
+                            <p>• Rich flavors, royal recipes,<br> truly desi experience</p>
+                            <button class="btn">Add to Cart →</button>
+
+                        </div>
+                    </div>
+
+                    <div class="card" data-category="Chinese">
+                        <img src="images/r3.jpg">
+                        <div class="rating">⭐4.3</div>
+                        <div class="card-body">
+                            <h4>• Wok & Roll</h4>
+                            <p>Chinese • Asian</p>
+                            <p>• 20-30 min</p>
+                            <p>• Tasty Chinese delights, made<br> with authentic taste</p>
+                            <button class="btn">Add to Cart →</button>
+
+                        </div>
+                    </div>
+
+                    <div class="card" data-category="Fast Food">
+                        <img src="images/cheese-burger.jpg">
+                        <div class="rating">⭐4.3</div>
+                        <div class="card-body">
+                            <h4>• The Burger House</h4>
+                            <p>• Fast Food • Burgers</p>
+                            <p>• 15-25 min</p>
+                            <p>• Juicy burgers, crispy fries<br> and good vibes</p>
+                            <button class="btn">Add to Cart →</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- <div class="grid">
+                    <div class="card">
+                        <img src="images/r4.jpg">
+                        <div class="rating">⭐4.8</div>
+                        <div class="card-body">
+                            <h4>• La Piazza Bistro</h4>
+                            <p>• Italian • Pizza • Pasta</p>
+                            <p>•20-30 min</p>
+                            <p>• Authentic Italian flavors <br>with wood-fired pizzas</p>
+                            <button class="btn">Add to Cart →</button>
+
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="images/ph1.jpg">
+                        <div class="rating">⭐4.6</div>
+                        <div class="card-body">
+                            <h4>• Spice Junction</h4>
+                            <p>• Indian • North Indian</p>
+                            <p>•25-30 min</p>
+                            <p>• Rich flavors, royal recipes,<br> truly desi experience</p>
+                            <button class="btn">Add to Cart →</button>
+
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="images/r6">
+                        <div class="rating">⭐4.3</div>
+                        <div class="card-body">
+                            <h4>• Wok & Roll</h4>
+                            <p>• Chinese • Asian</p>
+                            <p>• 20-30 min</p>
+                            <p>• Tasty Chinese delights, made<br> with authentic taste</p>
+                            <button class="btn">Add to Cart →</button>
+
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <img src="images/ph2.jpg">
+                        <div class="rating">⭐4.3</div>
+                        <div class="card-body">
+                            <h4>• The Burger House</h4>
+                            <p>• Fast Food • Burgers</p>
+                            <p>• 15-25 min</p>
+                            <p>• Juicy burgers, crispy fries<br> and good vibes</p>
+                            <button class="btn">Add to Cart →</button>
+                        </div>
+                    </div>
+                </div> -->
+
+
+                
+            </section>
+        </section>
+    </section>
+
+    <script>
+
+       
+
+    // ===============================
+    // GET HTML ELEMENTS
+    // ===============================
+
+    const searchInput = document.querySelector(".search-box input");
+    const searchButton = document.querySelector(".search-box button");
+
+    const cards = document.querySelectorAll(".card");
+    const grid = document.querySelector(".grid");
+
+    const clearAllBtn = document.getElementById("clearAllBtn");
+
+    const countText = document.querySelector(".top-bar span:first-child");
+    const sortText = document.querySelector(".top-bar span:last-child");
+
+
+    // ===============================
+    // RESTAURANT DATA
+    // ===============================
+
+    const restaurants = [
+
+        {
+            name: "• La Piazza Bistro",
+            cuisine: ["• Italian"],
+            rating: 4.8,
+            price: 550,
+            description: "• Authentic Italian flavors with wood-fired pizzas",
+            time: "20-30 min",
+            image: "images/r1.jpg"
+        },
+
+        {
+            name: "• Spice Junction",
+            cuisine: ["• Indian"],
+            rating: 4.6,
+            price: 450,
+            description: "• Rich flavors, royal recipes, truly desi experience",
+            time: "25-30 min",
+            image: "images/r8.jpg"
+        },
+
+        {
+            name: "• Wok & Roll",
+            cuisine: ["• Chinese"],
+            rating: 4.3,
+            price: 350,
+            description: "• Tasty Chinese delights, made with authentic taste",
+            time: "20-30 min",
+            image: "images/r3.jpg"
+        },
+
+        {
+            name: "• The Burger House",
+            cuisine: ["• Fast Food"],
+            rating: 4.3,
+            price: 280,
+            description: "• Juicy burgers, crispy fries and good vibes",
+            time: "15-25 min",
+            image: "images/cheese-burger.jpg"
+        },
+
+        {
+            name: "• La Piazza Bistro",
+            cuisine: ["• Italian"],
+            rating: 4.8,
+            price: 550,
+            description: "• Authentic Italian flavors with wood-fired pizzas",
+            time: "20-30 min",
+            image: "images/r4.jpg"
+        },
+
+        {
+            name: "• Spice Junction",
+            cuisine: ["• Indian"],
+            rating: 4.6,
+            price: 450,
+            description: "• Rich flavors, royal recipes, truly desi experience",
+            time: "25-30 min",
+            image: "images/ph1.jpg"
+        },
+
+        {
+            name: "• Wok & Roll",
+            cuisine: ["• Chinese"],
+            rating: 4.3,
+            price: 350,
+            description: "• Tasty Chinese delights, made with authentic taste",
+            time: "20-30 min",
+            image: "images/r6.jpg"
+        },
+
+        {
+            name: "• The Burger House",
+            cuisine: ["• Fast Food"],
+            rating: 4.3,
+            price: 280,
+            description: "• Juicy burgers, crispy fries and good vibes",
+            time: "15-25 min",
+            image: "images/ph2.jpg"
+        }
+
+    ];
+
+
+    // ===============================
+    // CREATE RESTAURANT CARD
+    // ===============================
+
+    function createCard(restaurant) {
+
+        return `
+            <div class="card">
+
+                <img src="${restaurant.image}">
+
+                <div class="rating">
+                    ⭐${restaurant.rating}
+                </div>
+
+                <div class="card-body">
+
+                    <h4>${restaurant.name}</h4>
+
+                    <p>${restaurant.cuisine.join(" • ")}</p>
+
+                    <p>• ${restaurant.time}</p>
+
+                    <p>
+                        ${restaurant.description}
+                    </p>
+
+                    <p>
+                        <b>₹${restaurant.price}</b> for two
+                    </p>
+
+                    <button
+                        class="btn"
+                        onclick="addToCart(
+                            '${restaurant.name}',
+                            '${restaurant.price}',
+                            '${restaurant.image}',
+                            this,
+                        )">
+
+                        🛒Add to Cart →
+
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    }
+
+
+    // ===============================
+    // DISPLAY RESTAURANTS
+    // ===============================
+
+    function displayRestaurants(list) {
+
+        grid.innerHTML = "";
+
+        if (list.length === 0) {
+
+            grid.innerHTML = `
+                <div style="
+                    grid-column: 1 / -1;
+                    text-align: center;
+                    padding: 50px;
+                    font-size: 22px;
+                    color: #551010;
+                    font-weight: bold;
+                ">
+                    😔 No restaurants found
+                </div>
+            `;
+
+        } else {
+
+            list.forEach(function (restaurant) {
+
+                grid.innerHTML += createCard(restaurant);
+
+            });
+
+        }
+
+        countText.innerText =
+            `Showing ${list.length} restaurants`;
+
+    }
+
+
+    // ===============================
+    // SEARCH FUNCTION
+    // ===============================
+
+    function searchRestaurants() {
+
+        const searchValue =
+            searchInput.value.toLowerCase().trim();
+
+        const filteredRestaurants =
+            restaurants.filter(function (restaurant) {
+
+                return (
+
+                    restaurant.name
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                    ||
+
+                    restaurant.cuisine
+                        .join(" ")
+                        .toLowerCase()
+                        .includes(searchValue)
+
+                );
+
+            });
+
+        displayRestaurants(filteredRestaurants);
+
+    }
+
+
+    searchButton.addEventListener("click", function () {
+
+        searchRestaurants();
+
+    });
+
+
+    searchInput.addEventListener("keyup", function (event) {
+
+        if (event.key === "Enter") {
+
+            searchRestaurants();
+
+        }
+
+    });
+
+
+    // ===============================
+    // GET ALL FILTER CHECKBOXES
+    // ===============================
+
+    const filterSections =
+        document.querySelectorAll(".filter-section");
+
+
+    // ===============================
+    // GET CURRENT FILTERED LIST
+    // ===============================
+
+    function getFilteredRestaurants() {
+
+        let filtered = [...restaurants];
+
+        const cuisineSection = filterSections[0];
+        const cuisineCheckboxes =
+            cuisineSection.querySelectorAll("input[type='checkbox']");
+
+        const cuisineNames = [
+            "Italian",
+            "Indian",
+            "Chinese",
+            "Continental",
+            "Mexican",
+            "Fast Food",
+            "Desserts"
+        ];
+
+        const selectedCuisine = [];
+
+        cuisineCheckboxes.forEach(function (checkbox, index) {
+            if (checkbox.checked) {
+                selectedCuisine.push(cuisineNames[index]);
+            }
+        });
+
+        if (selectedCuisine.length > 0) {
+            filtered = filtered.filter(function (restaurant) {
+                return restaurant.cuisine.some(function (cuisine) {
+                    return selectedCuisine.includes(cuisine);
+                });
+            });
+        }
+
+        const ratingCheckboxes =
+            filterSections[1].querySelectorAll("input[type='checkbox']");
+
+        const selectedRatings = [];
+
+        ratingCheckboxes.forEach(function (checkbox, index) {
+            if (checkbox.checked) {
+                selectedRatings.push([4.5, 4.0, 3.5, 3.0][index]);
+            }
+        });
+
+        if (selectedRatings.length > 0) {
+            const minimumRating = Math.min(...selectedRatings);
+
+            filtered = filtered.filter(function (restaurant) {
+                return restaurant.rating >= minimumRating;
+            });
+        }
+
+        const priceCheckboxes =
+            filterSections[2].querySelectorAll("input[type='checkbox']");
+
+        const selectedPrices = [];
+
+        priceCheckboxes.forEach(function (checkbox, index) {
+            if (checkbox.checked) {
+                selectedPrices.push(index);
+            }
+        });
+
+        if (selectedPrices.length > 0) {
+            filtered = filtered.filter(function (restaurant) {
+
+                return selectedPrices.some(function (range) {
+
+                    if (range === 0) {
+                        return restaurant.price < 300;
+                    }
+
+                    if (range === 1) {
+                        return restaurant.price >= 300 &&
+                               restaurant.price <= 600;
+                    }
+
+                    if (range === 2) {
+                        return restaurant.price > 600 &&
+                               restaurant.price <= 1000;
+                    }
+
+                    return restaurant.price > 1000;
+                });
+
+            });
+        }
+
+        const searchValue =
+            searchInput.value.toLowerCase().trim();
+
+        if (searchValue !== "") {
+            filtered = filtered.filter(function (restaurant) {
+
+                return (
+                    restaurant.name.toLowerCase().includes(searchValue) ||
+                    restaurant.cuisine.join(" ")
+                        .toLowerCase()
+                        .includes(searchValue)
+                );
+
+            });
+        }
+
+        return filtered;
+    }
+
+
+    // ===============================
+    // FILTER FUNCTION
+    // ===============================
+
+    function applyFilters() {
+
+        const filtered = getFilteredRestaurants();
+
+        displayRestaurants(filtered);
+    }
+
+    // ===============================
+    // FILTER CHECKBOX EVENTS
+    // ===============================
+
+    document
+        .querySelectorAll(".filters input[type='checkbox']")
+        .forEach(function (checkbox) {
+
+            checkbox.addEventListener(
+                "change",
+                applyFilters
+            );
+
+        });
+
+
+    // ===============================
+    // CLEAR ALL FILTERS
+    // ===============================
+
+    clearAllBtn.addEventListener("click", function () {
+
+        document
+            .querySelectorAll(
+                ".filters input[type='checkbox']"
+            )
+            .forEach(function (checkbox) {
+
+                checkbox.checked = false;
+
+            });
+
+        searchInput.value = "";
+
+        sortDescending = true;
+        sortText.innerText = "Sort by: Highest Rated ▼";
+
+        displayRestaurants(restaurants);
+
+    });
+
+
+    // ===============================
+    // SORT FUNCTION
+    // ===============================
+
+    sortText.style.cursor = "pointer";
+
+
+    let sortDescending = true;
+
+    sortText.addEventListener("click", function () {
+
+        const currentList = getFilteredRestaurants();
+
+        currentList.sort(function (a, b) {
+            return sortDescending
+                ? b.rating - a.rating
+                : a.rating - b.rating;
+        });
+
+        displayRestaurants(currentList);
+
+        sortDescending = !sortDescending;
+
+        sortText.innerText = sortDescending
+            ? "Sort by: Highest Rated ▼"
+            : "Sort by: Lowest Rated ▲";
+    });
+
+
+    // ===============================
+// SAME CART AS HOME PAGE
+// ===============================
+
+let cart = JSON.parse(localStorage.getItem("freshBiteCart")) || [];
+
+
+
+function addToCart(name, price, image, button) {
+
+    const existingItem = cart.find(function(item) {
+        return item.name === name;
+    });
+
+    if (existingItem) {
+
+        existingItem.quantity += 1;
+
+    } else {
+
+        cart.push({
+            name: name,
+            price: Number(price),
+            image: image,
+            quantity: 1
+        });
+
+    }
+
+    localStorage.setItem(
+        "freshBiteCart",
+        JSON.stringify(cart)
+    );
+
+    updateCart();
+
+
+    // GREEN TICK
+    button.innerHTML = "✓ Added";
+    button.style.backgroundColor = "#28a745";
+
+
+    // ALERT
+    alert(name + " added to cart! 🛒");
+
+
+    // AFTER 1.5 SECOND
+    setTimeout(function() {
+
+        button.innerHTML = "🛒 Add to Cart →";
+        button.style.backgroundColor = "";
+
+    }, 1500);
+
+}
+
+
+
+
+// ===============================
+// UPDATE CART ICON
+// ===============================
+
+function updateCart() {
+
+    const cartLink = document.querySelector(
+        'a[href="shoppingcart.html"]'
+    );
+
+    if (!cartLink) return;
+
+    const totalQuantity = cart.reduce(function(total, item) {
+        return total + item.quantity;
+    }, 0);
+
+    if (totalQuantity > 0) {
+        cartLink.innerHTML = "🛒 " + totalQuantity;
+    } else {
+        cartLink.innerHTML = "🛒";
+    }
+}
+
+
+// ===============================
+// PAGE LOAD
+// ===============================
+
+document.addEventListener("DOMContentLoaded", function() {
+    updateCart();
+});
+
+
+   
+
+    // ===============================
+    // INITIAL DISPLAY
+    // ===============================
+
+    displayRestaurants(restaurants);
+
+</script>
+       
+    
+</body>
+
+</html>
+
+ 
