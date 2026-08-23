@@ -359,8 +359,7 @@
 
             padding: 0 7% 20px;
 
-            max-width: 1500px;
-
+            width: 100%;
             margin: auto;
         }
 
@@ -374,9 +373,9 @@
             display: grid;
 
             grid-template-columns:
-                repeat(4, 1fr);
+                repeat(3, 1fr);
 
-            gap: 16px;
+            gap: 20px;
         }
 
 
@@ -416,7 +415,7 @@
 
             width: 100%;
 
-            height: 170px;
+            height: 250px;
 
             object-fit: cover;
 
@@ -455,6 +454,32 @@
             margin-bottom: 8px;
         }
 
+        .wishlist-btn {
+            background-color: #fff0eb;
+            color: #ff5722;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .wishlist-btn:hover {
+            background-color: #ff5722;
+            color: white;
+        }
+
+        .card-bottom {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .wishlist-btn {
+            padding: 8px 12px;
+            white-space: nowrap;
+        }
 
         /* =========================
            TAGS
@@ -736,6 +761,18 @@
             z-index: 2000;
         }
 
+        .cart-link {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        #cartCount {
+            color: white;
+            font-size: 16px;
+            margin-left: 3px;
+        }
+
 
         .cart-message.show {
 
@@ -1012,8 +1049,12 @@
                 ⌕
             </span>
 
-            <a href="shoppingcart.html">🛒</a>
+            <a href="shoppingcart.html" class="cart-link">
+                🛒 <span id="cartCount">0</span>
+            </a>
+
             <li> <a href="login.html"> <button class="login-btn">Login</button> </a></li>
+            
 
         </div>
 
@@ -1101,9 +1142,7 @@
 
             <div class="food-card" data-category="pizza">
 
-                <img class="food-image"
-                    src="r1.jpg"
-                    alt="Margherita Pizza">
+                <img class="food-image" src="r1.jpg" alt="Margherita Pizza">
 
 
                 <div class="food-content">
@@ -1142,7 +1181,7 @@
                         </button>
 
                         <button class="view-details" onclick="viewProduct(this)" data-name="Margherita Pizza"
-                            data-price="299" data-image="images/margherita-pizza.jpg"
+                            data-price="299" data-image="r1.jpg"
                             data-description="A delicious classic pizza topped with fresh tomato sauce, mozzarella cheese and basil."
                             data-ingredients="Pizza Base, Tomato Sauce, Mozzarella Cheese, Basil, Olive Oil"
                             data-calories="280 kcal" data-protein="12g" data-carbs="35g" data-fat="10g">
@@ -1164,9 +1203,7 @@
 
             <div class="food-card" data-category="burger">
 
-                <img class="food-image"
-                    src="cheese-burger.jpg"
-                    alt="Cheese Burger">
+                <img class="food-image" src="cheese-burger.jpg" alt="Cheese Burger">
 
 
                 <div class="food-content">
@@ -1201,7 +1238,7 @@
                         </button>
 
                         <button class="view-details" onclick="viewProduct(this)" data-name="Cheese Burger"
-                            data-price="249" data-image="images/cheese-burger.jpg"
+                            data-price="249" data-image="cheese-burger.jpg"
                             data-description="Juicy burger with crispy lettuce, fresh tomato and melted cheese."
                             data-ingredients="Burger Bun, Chicken Patty, Cheese, Lettuce, Tomato, Sauce"
                             data-calories="420 kcal" data-protein="20g" data-carbs="40g" data-fat="18g">
@@ -1223,9 +1260,7 @@
 
             <div class="food-card" data-category="pasta">
 
-                <img class="food-image"
-                    src="pasta.jpg"
-                    alt="Creamy Alfredo Pasta">
+                <img class="food-image" src="pasta.jpg" alt="Creamy Alfredo Pasta">
 
 
                 <div class="food-content">
@@ -1263,9 +1298,8 @@
                             Add to Cart
                         </button>
 
-                         <button class="view-details" onclick="viewProduct(this)"  data-name="Creamy Alfredo Pasta"
-                            data-price="329"
-                            data-image="images/creamy-alfredo-pasta.jpg"
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Creamy Alfredo Pasta"
+                            data-price="329" data-image="pasta.jpg"
                             data-description="Creamy and delicious Alfredo pasta prepared with rich white sauce, cheese and fresh herbs."
                             data-ingredients="Pasta, Alfredo Sauce, Cream, Parmesan Cheese, Garlic, Fresh Herbs"
                             data-calories="390 kcal" data-protein="14g" data-carbs="45g" data-fat="16g">
@@ -1287,9 +1321,7 @@
 
             <div class="food-card" data-category="chinese">
 
-                <img class="food-image"
-                    src="hakka.jpg"
-                    alt="Veg Hakka Noodles">
+                <img class="food-image" src="hakka.jpg" alt="Veg Hakka Noodles">
 
 
                 <div class="food-content">
@@ -1322,9 +1354,8 @@
                         <button class="add-cart" onclick="addToCart('Veg Hakka Noodles',this)">
                             Add to Cart
                         </button>
-                        <button class="view-details" onclick="viewProduct(this)" data-name="Veg Hakka Noodles" 
-                            data-price="199"
-                            data-image="images/veg-hakka-noodles.jpg"
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Veg Hakka Noodles"
+                            data-price="199" data-image="hakka.jpg"
                             data-description="Delicious Veg Hakka Noodles tossed with fresh vegetables and flavorful sauces."
                             data-ingredients="Hakka Noodles, Cabbage, Carrot, Capsicum, Spring Onion, Soy Sauce"
                             data-calories="320 kcal" data-protein="9g" data-carbs="48g" data-fat="11g">
@@ -1347,9 +1378,7 @@
 
             <div class="food-card" data-category="indian">
 
-                <img class="food-image"
-                    src="samosa.jpg"
-                    alt="Paneer Butter Samosa">
+                <img class="food-image" src="samosa.jpg" alt="Paneer Butter Samosa">
 
 
                 <div class="food-content">
@@ -1387,9 +1416,8 @@
                             Add to Cart
                         </button>
 
-                        <button class="view-details"   onclick="viewProduct(this)" data-name="Paneer Butter Samosa" 
-                            data-price="249"
-                            data-image="images/paneer-butter-samosa.jpg"
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Paneer Butter Samosa"
+                            data-price="249" data-image="samosa.jpg"
                             data-description="Creamy and delicious Paneer Butter Samosa made with soft paneer, rich tomato gravy and aromatic spices."
                             data-ingredients="Paneer, Tomato, Butter, Cream, Onion, Ginger, Garlic, Spices"
                             data-calories="320 kcal" data-protein="14g" data-carbs="18g" data-fat="22g">
@@ -1415,9 +1443,7 @@
 
             <div class="food-card" data-category="indian">
 
-                <img class="food-image"
-                    src="grilled.jpg"
-                    alt="Grilled Chicken">
+                <img class="food-image" src="grilled.jpg" alt="Grilled Chicken">
 
 
                 <div class="food-content">
@@ -1447,14 +1473,13 @@
                             ₹349
                         </span>
 
-                        
+
                         <button class="add-cart" onclick="addToCart('Grilled Chicken',this)">
                             Add to Cart
                         </button>
 
-                        <button  class="view-details" onclick="viewProduct(this)" data-name="Grilled Chicken" 
-                            data-price="349"
-                            data-image="images/grilled-chicken.jpg"
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Grilled Chicken"
+                            data-price="349" data-image="grilled.jpg"
                             data-description="Juicy and tender grilled chicken seasoned with fresh herbs and spices."
                             data-ingredients="Chicken, Olive Oil, Garlic, Black Pepper, Herbs, Lemon"
                             data-calories="320 kcal" data-protein="35g" data-carbs="8g" data-fat="16g">
@@ -1477,9 +1502,7 @@
 
             <div class="food-card" data-category="desserts">
 
-                <img class="food-image"
-                    src="choco.jpg"
-                    alt="Chocolate Lava Cake">
+                <img class="food-image" src="choco.jpg" alt="Chocolate Lava Cake">
 
 
                 <div class="food-content">
@@ -1518,8 +1541,7 @@
                         </button>
 
                         <button class="view-details" onclick="viewProduct(this)" data-name="Chocolate Lava Cake"
-                             data-price="199"
-                            data-image="images/chocolate-lava-cake.jpg"
+                            data-price="199" data-image="choco.jpg"
                             data-description="Warm and delicious chocolate lava cake with a rich, gooey chocolate center."
                             data-ingredients="Chocolate, Flour, Sugar, Butter, Eggs, Cocoa Powder"
                             data-calories="350 kcal" data-protein="6g" data-carbs="45g" data-fat="18g">
@@ -1542,9 +1564,7 @@
 
             <div class="food-card" data-category="drinks">
 
-                <img class="food-image"
-                    src="lemonade.jpg"
-                    alt="Lemonade">
+                <img class="food-image" src="lemonade.jpg" alt="Lemonade">
 
 
                 <div class="food-content">
@@ -1578,9 +1598,8 @@
                             Add to Cart
                         </button>
 
-                        <button class="view-details" onclick="viewProduct(this)" data-name="Lemonade" 
-                            data-price="99"
-                            data-image="images/lemonade.jpg"
+                        <button class="view-details" onclick="viewProduct(this)" data-name="Lemonade" data-price="99"
+                            data-image="lemonade.jpg"
                             data-description="Refreshing and chilled lemonade made with fresh lemon and a perfect touch of sweetness."
                             data-ingredients="Fresh Lemon, Water, Sugar, Ice, Mint" data-calories="90 kcal"
                             data-protein="0g" data-carbs="23g" data-fat="0g">
@@ -1768,11 +1787,29 @@
                 });
             }
 
+            // SAVE CART
             localStorage.setItem(
                 "freshBiteCart",
                 JSON.stringify(cart)
             );
 
+
+            // ===============================
+            // UPDATE CART NUMBER 🛒
+            // ===============================
+
+            const cartCount = document.getElementById("cartCount");
+
+            if (cartCount) {
+
+                let totalItems = 0;
+
+                cart.forEach(function (item) {
+                    totalItems += item.quantity;
+                });
+
+                cartCount.textContent = totalItems;
+            }
 
 
             // GREEN TICK
@@ -1780,10 +1817,12 @@
             button.style.backgroundColor = "#28a745";
             button.style.color = "white";
 
+
             // ALERT
             setTimeout(function () {
                 alert(itemName + " added to cart! 🛒");
             }, 100);
+
 
             // NORMAL
             setTimeout(function () {
@@ -1792,6 +1831,113 @@
                 button.style.color = "";
             }, 1700);
         }
+
+        // ================= WISHLIST =================
+
+        function addWishlistButtons() {
+
+            const foodCards = document.querySelectorAll(".food-card");
+
+            foodCards.forEach(function (card) {
+
+                // Agar button already hai to dobara mat banao
+                if (card.querySelector(".wishlist-btn")) {
+                    return;
+                }
+
+                const button = document.createElement("button");
+
+                button.className = "wishlist-btn";
+                button.innerHTML = "♡ Wishlist";
+
+                button.onclick = function () {
+                    addToWishlist(card, button);
+                };
+
+                const cardBottom = card.querySelector(".card-bottom");
+
+                cardBottom.appendChild(button);
+            });
+        }
+
+
+        function addToWishlist(card, button) {
+
+            const name =
+                card.querySelector("h3").textContent.trim();
+
+            const description =
+                card.querySelector(".food-description").textContent.trim();
+
+            const priceText =
+                card.querySelector(".price").textContent.trim();
+
+            const price =
+                priceText.replace("₹", "");
+
+            const image =
+                card.querySelector(".food-image").getAttribute("src");
+
+
+            // Purani wishlist nikalo
+
+            let wishlist =
+                JSON.parse(
+                    localStorage.getItem("freshBiteWishlist")
+                ) || [];
+
+
+            // Check karo food already hai ya nahi
+
+            const alreadyExists =
+                wishlist.some(function (item) {
+                    return item.name === name;
+                });
+
+
+            // Duplicate nahi hone dena
+
+            if (alreadyExists) {
+
+                showToast("Already in wishlist ❤️");
+
+                return;
+            }
+
+
+            // New food add karo
+
+            wishlist.push({
+
+                name: name,
+
+                price: price,
+
+                description: description,
+
+                image: image
+
+            });
+
+
+            // LocalStorage mein save
+
+            localStorage.setItem(
+                "freshBiteWishlist",
+                JSON.stringify(wishlist)
+            );
+
+
+            button.innerHTML = "♥ Wishlisted";
+
+            showToast("Added to wishlist ❤️");
+        }
+
+
+        // Page load hote hi buttons create karo
+
+        addWishlistButtons();
+
 
         function viewProduct(button) {
 
@@ -1827,6 +1973,8 @@
                 alert("Login page coming soon!");
             });
         }
+
+
 
     </script>
 

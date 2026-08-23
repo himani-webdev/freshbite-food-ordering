@@ -136,6 +136,108 @@
             cursor: pointer;
         }
 
+        .address-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .address-box {
+            width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .address-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .address-box input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .modal-buttons button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .modal-buttons button:last-child {
+            background: #ff5a1f;
+            color: white;
+        }
+
+        .address-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .address-box {
+            width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .address-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .address-box input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .modal-buttons button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .modal-buttons button:last-child {
+            background: #ff5a1f;
+            color: white;
+        }
+
         /* ================= PAGE ================= */
 
         .page {
@@ -230,6 +332,21 @@
 
         .logout-btn {
             color: #D94B31;
+        }
+
+        .add-address-btn {
+            background-color: #ff5a1f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .add-address-btn:hover {
+            background-color: #e94d17;
         }
 
         /* ================= CONTENT ================= */
@@ -480,7 +597,7 @@
         }
 
         .food-image {
-            height: 145px;
+            height: 140px;
             background: linear-gradient(135deg, #FFE4D4, #FFF7F0);
             display: flex;
             align-items: center;
@@ -488,8 +605,15 @@
             font-size: 70px;
         }
 
+        .food-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
         .food-details {
-            padding: 15px;
+            padding: 80px;
         }
 
         .food-details h3 {
@@ -685,14 +809,16 @@
             <a href="shoppingcart.html" class="cart">
                 🛒
                 <span class="cart-count" id="cartCount">0</span>
-            </a>
+              
 
-            <button class="login-btn" onclick="showToast('You are already logged in!')">
-                Account
-            </button>
+                <button class="login-btn" onclick="showToast('You are already logged in!')">
+                    Account
+                </button>
         </div>
 
     </header>
+
+
 
 
     <!-- ================= MAIN ================= -->
@@ -904,9 +1030,13 @@
 
                                 <div class="address-actions">
 
-                                    <button onclick="alert('EDIT BUTTON WORKING')">Edit</button>
+                                    <button onclick="editAddress(this)" data-address-index="0">
+                                        Edit
+                                    </button>
 
-                                    <button onclick="showToast('Address removed')">Delete</button>
+                                    <button onclick="deleteAddress(this)" data-address-index="0">
+                                        Delete
+                                    </button>
                                 </div>
 
                             </div>
@@ -926,15 +1056,20 @@
                                 </p>
 
                                 <div class="address-actions">
-                                   <button onclick="editAddress(1)">Edit</button>
-                                    <button onclick="showToast('Address removed')">Delete</button>
+                                    <button onclick="editAddress(this)" data-address-index="1">
+                                        Edit
+                                    </button>
+
+                                    <button onclick="deleteAddress(this)" data-address-index="1">
+                                        Delete
+                                    </button>
                                 </div>
 
                             </div>
 
                         </div>
 
-                        <button class="save-btn" onclick="showToast('Add new address form opened')">
+                        <button class="add-address-btn" onclick="openAddAddressModal()">
                             + Add New Address
                         </button>
 
@@ -951,107 +1086,7 @@
 
                         <h2 class="card-title">My Wishlist</h2>
 
-                        <div class="wishlist-grid">
-
-                            <div class="food-card">
-
-                                <div class="food-image">🍕</div>
-
-                                <div class="food-details">
-
-                                    <h3>Margherita Pizza</h3>
-
-                                    <p>Fresh mozzarella, basil and tomato sauce.</p>
-
-                                    <div class="food-bottom">
-
-                                        <span class="price">₹299</span>
-
-                                        <button class="remove-btn" onclick="removeWishlist(this)">
-                                            ♥ Remove
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="food-card">
-
-                                <div class="food-image">🍔</div>
-
-                                <div class="food-details">
-
-                                    <h3>Chicken Burger</h3>
-
-                                    <p>Grilled chicken patty with fresh vegetables.</p>
-
-                                    <div class="food-bottom">
-
-                                        <span class="price">₹249</span>
-
-                                        <button class="remove-btn" onclick="removeWishlist(this)">
-                                            ♥ Remove
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="food-card">
-
-                                <div class="food-image">🍝</div>
-
-                                <div class="food-details">
-
-                                    <h3>Creamy Alfredo Pasta</h3>
-
-                                    <p>Creamy white sauce pasta with mushrooms.</p>
-
-                                    <div class="food-bottom">
-
-                                        <span class="price">₹279</span>
-
-                                        <button class="remove-btn" onclick="removeWishlist(this)">
-                                            ♥ Remove
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="food-card">
-
-                                <div class="food-image">🍰</div>
-
-                                <div class="food-details">
-
-                                    <h3>Chocolate Lava Cake</h3>
-
-                                    <p>Warm chocolate cake with molten center.</p>
-
-                                    <div class="food-bottom">
-
-                                        <span class="price">₹179</span>
-
-                                        <button class="remove-btn" onclick="removeWishlist(this)">
-                                            ♥ Remove
-                                        </button>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
+                        <div class="wishlist-grid" id="wishlistGrid">
                         </div>
 
                     </div>
@@ -1060,7 +1095,76 @@
 
             </section>
 
+
+
+            <!-- YAHAN PASTE KARO 👇 -->
+
+            <div id="addressModal" class="address-modal">
+
+                <div class="address-box">
+
+                    <h2>Edit Address</h2>
+
+                    <input type="text" id="editName" placeholder="Name">
+
+                    <input type="text" id="editAddress" placeholder="Address">
+
+                    <input type="text" id="editCity" placeholder="City, State - PIN">
+
+                    <input type="text" id="editPhone" placeholder="Phone">
+
+                    <div class="modal-buttons">
+
+                        <button onclick="cDseAddressModal()">
+                            Cancel
+                        </button>
+
+                        <button onclick="saveEditedAddress()">
+                            Save Address
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- YAHAN TAK 👆 -->
+
+    </main>
+
+
+    <div id="addAddressModal" class="address-modal">
+
+        <div class="address-box">
+
+            <h2>Add New Address</h2>
+
+            <input type="text" id="newAddressName" placeholder="Name">
+
+            <input type="text" id="newAddressLine" placeholder="Address">
+
+            <input type="text" id="newAddressCity" placeholder="City, State - PIN">
+
+            <input type="text" id="newAddressPhone" placeholder="Phone">
+
+            <div class="modal-buttons">
+
+                <button onclick="closeAddAddressModal()">
+                    Cancel
+                </button>
+
+                <button onclick="saveNewAddress()">
+                    Save Address
+                </button>
+
+            </div>
+
         </div>
+
+    </div>
+
+    </div>
 
     </main>
 
@@ -1152,22 +1256,100 @@
 
         });
 
-
-        // Wishlist remove
         function removeWishlist(button) {
 
             const card = button.closest(".food-card");
 
-            card.style.transition = "0.3s";
-            card.style.opacity = "0";
-            card.style.transform = "scale(0.95)";
+            const foodName = card.querySelector("h3").textContent.trim();
 
-            setTimeout(() => {
-                card.remove();
-                showToast("Item removed from wishlist");
-            }, 300);
+            // localStorage se wishlist nikalo
+            let wishlist =
+                JSON.parse(localStorage.getItem("freshBiteWishlist")) || [];
 
+            // jis food ko remove kiya hai usko hatao
+            wishlist = wishlist.filter(function (item) {
+                return item.name !== foodName;
+            });
+
+            // updated wishlist save karo
+            localStorage.setItem(
+                "freshBiteWishlist",
+                JSON.stringify(wishlist)
+            );
+
+            // screen se card hatao
+            card.remove();
+
+            showToast("Item removed from wishlist");
         }
+
+        function loadWishlist() {
+
+            const wishlistGrid =
+                document.getElementById("wishlistGrid");
+
+            if (!wishlistGrid) {
+                return;
+            }
+
+            let wishlist =
+                JSON.parse(localStorage.getItem("freshBiteWishlist")) || [];
+
+            wishlistGrid.innerHTML = "";
+
+            if (wishlist.length === 0) {
+
+                wishlistGrid.innerHTML = `
+            <p style="padding:20px;">
+                Your wishlist is empty ❤️
+            </p>
+        `;
+
+                return;
+            }
+
+            wishlist.forEach(function (item) {
+
+                const card = document.createElement("div");
+
+                card.className = "food-card";
+
+                card.innerHTML = `
+                  <div class="food-image">
+                  <img src="${item.image}" alt="${item.name}">
+                  </div>
+
+            <div class="food-details">
+
+                <h3>${item.name}</h3>
+
+                <p>${item.description || ""}</p>
+
+                <div class="food-bottom">
+
+                    <span class="price">
+                        ₹${item.price}
+                    </span>
+
+                    <button
+                        class="remove-btn"
+                        onclick="removeWishlist(this)">
+                        ♥ Remove
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+                wishlistGrid.appendChild(card);
+
+            });
+        }
+
+        loadWishlist();
+
+
 
 
         function logout() {
@@ -1188,45 +1370,106 @@
             }
         }
 
+        let currentAddressCard = null;
+        let currentAddressIndex = null;
 
-        // ================= EDIT ADDRESS =================
+        function editAddress(button) {
 
-        function editAddress(index) {
+            currentAddressCard = button.closest(".address-card");
 
-            const addressCards = document.querySelectorAll(".address-card");
-
-            const card = addressCards[index];
-
-            if (!card) {
-                showToast("Address not found!");
-                return;
-            }
-
-            const nameElement = card.querySelector(".address-details p");
-
-            const currentText = nameElement.innerText;
-
-            const newName = prompt("Enter name:", currentText.split("\n")[0]);
-
-            if (newName === null) {
-                return;
-            }
-
-            const newAddress = prompt(
-                "Enter new address:",
-                currentText
+            currentAddressIndex = Number(
+                button.getAttribute("data-address-index")
             );
 
-            if (newAddress === null) {
+            const text = currentAddressCard.querySelector("p").innerHTML;
+
+            const parts = text.split("<br>");
+
+            document.getElementById("editName").value = parts[0];
+            document.getElementById("editAddress").value = parts[1];
+            document.getElementById("editCity").value = parts[2];
+
+            document.getElementById("editPhone").value =
+                parts[3].replace("Phone: ", "");
+
+            document.getElementById("addressModal").style.display = "flex";
+        }
+
+        function closeAddressModal() {
+
+            document.getElementById("addressModal").style.display = "none";
+
+            currentAddressCard = null;
+            currentAddressIndex = null;
+        }
+
+        function saveEditedAddress() {
+
+            if (!currentAddressCard) {
                 return;
             }
 
-            nameElement.innerHTML =
-                newName + "<br>" + newAddress;
+            const name = document.getElementById("editName").value.trim();
+            const address = document.getElementById("editAddress").value.trim();
+            const city = document.getElementById("editCity").value.trim();
+            const phone = document.getElementById("editPhone").value.trim();
 
-            showToast("Address updated successfully! ✅");
+            if (
+                name === "" ||
+                address === "" ||
+                city === "" ||
+                phone === ""
+            ) {
+                showToast("Please fill all fields");
+                return;
+            }
+
+
+            // SCREEN PAR UPDATE
+            currentAddressCard.querySelector("p").innerHTML =
+                name + "<br>" +
+                address + "<br>" +
+                city + "<br>" +
+                "Phone: " + phone;
+
+
+            // ===============================
+            // SAVE ADDRESS IN LOCAL STORAGE
+            // ===============================
+
+            let newAddresses =
+                JSON.parse(
+                    localStorage.getItem("freshBiteNewAddresses")
+                ) || [];
+
+
+
+            // Current card ka index
+            const cards =
+                document.querySelectorAll(".address-card");
+
+            let addressIndex = Array.from(cards).indexOf(
+                currentAddressCard
+            );
+
+
+            newAddresses.push({
+                name: name,
+                address: address,
+                city: city,
+                phone: phone
+            });
+
+            localStorage.setItem(
+                "freshBiteNewAddresses",
+                JSON.stringify(newAddresses)
+            );
+
+
+            closeAddressModal();
+
+            showToast("Address updated successfully!");
         }
-
 
 
 
@@ -1243,6 +1486,26 @@
             }, 2500);
 
         }
+
+
+
+        // =================================
+        // ADD NEW ADDRESS
+        // =================================
+
+        function openAddAddressModal() {
+
+            document.getElementById("addAddressModal").style.display = "flex";
+
+        }
+
+
+        function closeAddAddressModal() {
+
+            document.getElementById("addAddressModal").style.display = "none";
+
+        }
+
 
     </script>
 

@@ -18,9 +18,9 @@ body {
 .head {
     background: #fefbf9;
     width: 100%;
-   
+
 }
-   
+
 
 
 
@@ -132,11 +132,11 @@ body {
 
     color: white;
 
-    padding: 10px 20px;
+    padding: 8px 14px;
 
     border-radius: 7px;
 
-    font-size: 16px;
+    font-size: 15px;
 
     font-weight: bold;
 
@@ -149,6 +149,24 @@ body {
     background: #e95725;
 }
 
+.account-btn {
+    border: none;
+    background: #ff6b35;
+    color: white;
+
+    padding: 8px 14px;
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.account-btn:hover {
+    background: #e95725;
+}
 
 /* =========================
             BANNER
@@ -158,7 +176,7 @@ body {
     width: 100%;
     height: 460px;
 
-   margin-top: 0px;
+    margin-top: 0px;
 
     background: url("banner1.png");
 
@@ -276,7 +294,7 @@ body {
 }
 
 .food {
-   
+
 
     text-align: center;
 }
@@ -549,7 +567,7 @@ body {
     color: white;
 }
 
-.footer > h1 {
+.footer>h1 {
     padding-top: 45px;
 
     margin-left: 40px;
@@ -559,7 +577,7 @@ body {
     color: white;
 }
 
-.footer > h3 {
+.footer>h3 {
     padding-top: 5px;
 
     margin-left: 40px;
@@ -576,7 +594,7 @@ body {
 
 .end {
     display: flex;
-   margin-top: -105px;
+    margin-top: -105px;
 }
 
 
@@ -595,18 +613,18 @@ body {
 .column ul {
     padding: 10px;
     margin-left: -118px;
-    align-items:center;
+    align-items: center;
 }
 
 .end li {
     list-style: none;
     margin-bottom: 7px;
-     
+
 }
 
 .column ul li a {
     color: rgb(233, 230, 230);
-  
+
     font-size: 17px;
 
     text-decoration: none;
@@ -621,22 +639,23 @@ body {
 
 /* CONTACT */
 
-.line2 h2{
+.line2 h2 {
     font-size: 19px;
     margin-top: -20px;
     margin-bottom: 10px;
     margin-left: 180px;
-   
+
 }
+
 .line2 h3 {
-   
+
     margin-top: 5px;
-   margin-left: 170px;
+    margin-left: 170px;
     font-size: 17px;
 
     color: rgb(222, 218, 218);
 
-    
+
 }
 
 
@@ -644,7 +663,7 @@ body {
 
 .column3 {
     color: white;
-   
+
 }
 
 .column3 h2 {
